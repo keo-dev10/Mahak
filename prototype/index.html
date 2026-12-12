@@ -1,0 +1,1023 @@
+<title>ماهک UI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout concept: a documentation home where the live order form is the hero.
+   Tokens mirror packages/tokens (turquoise brand, cool ink neutrals, WCAG-tested pairs). */
+:root{
+  --bg:#ffffff; --fg:#1a2026; --surface:#f7f8f9; --raised:#ffffff; --muted:#eef0f2; --muted-fg:#55606c;
+  --border:#dde1e5; --border-strong:#6f7985; --ring:#1b8579; --overlay:rgb(14 18 21 / .5);
+  --primary:#1a6a62; --primary-hover:#1a554f; --primary-fg:#ffffff; --accent:#eefbf8; --accent-fg:#1a554f;
+  --danger:#cc2f36; --danger-fg:#ffffff; --danger-subtle:#fff0f0; --danger-subtle-fg:#a5232a;
+  --success:#19703f; --success-fg:#ffffff; --success-subtle:#ecfbf1; --success-subtle-fg:#19703f;
+  --warning:#f0a010; --warning-fg:#0e1215; --warning-subtle:#fff8e6; --warning-subtle-fg:#8f5c00;
+  --info:#2563eb; --info-fg:#ffffff; --info-subtle:#eef5ff; --info-subtle-fg:#1d4fbd;
+  --shadow-sm:0 1px 2px 0 rgb(14 18 21 / .06);
+  --shadow-md:0 4px 12px -2px rgb(14 18 21 / .1),0 2px 4px -2px rgb(14 18 21 / .06);
+  --shadow-lg:0 16px 32px -8px rgb(14 18 21 / .16),0 4px 8px -4px rgb(14 18 21 / .08);
+  --r-sm:.25rem; --r-md:.5rem; --r-lg:.75rem; --r-xl:1rem;
+  --font:"Vazirmatn",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,0,0,1); --dur:200ms;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1215; --fg:#f7f8f9; --surface:#1a2026; --raised:#2a323a; --muted:#2a323a; --muted-fg:#9aa3ad;
+    --border:#3f4953; --border-strong:#6f7985; --ring:#43c2b0; --overlay:rgb(0 0 0 / .65);
+    --primary:#43c2b0; --primary-hover:#74dac8; --primary-fg:#0e1215; --accent:#0a2a27; --accent-fg:#a9ebdd;
+    --danger:#e5484d; --danger-fg:#0e1215; --danger-subtle:#521014; --danger-subtle-fg:#ffdcdc;
+    --success:#2fa760; --success-fg:#0e1215; --success-subtle:#0f3d24; --success-subtle-fg:#d0f4dc;
+    --warning:#f0a010; --warning-fg:#0e1215; --warning-subtle:#4a2f00; --warning-subtle-fg:#ffedbd;
+    --info:#3b82f6; --info-fg:#0e1215; --info-subtle:#12295e; --info-subtle-fg:#d9e8ff;
+    --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .4);
+    --shadow-md:0 4px 12px -2px rgb(0 0 0 / .5),0 2px 4px -2px rgb(0 0 0 / .4);
+    --shadow-lg:0 16px 32px -8px rgb(0 0 0 / .6),0 4px 8px -4px rgb(0 0 0 / .5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1215; --fg:#f7f8f9; --surface:#1a2026; --raised:#2a323a; --muted:#2a323a; --muted-fg:#9aa3ad;
+  --border:#3f4953; --border-strong:#6f7985; --ring:#43c2b0; --overlay:rgb(0 0 0 / .65);
+  --primary:#43c2b0; --primary-hover:#74dac8; --primary-fg:#0e1215; --accent:#0a2a27; --accent-fg:#a9ebdd;
+  --danger:#e5484d; --danger-fg:#0e1215; --danger-subtle:#521014; --danger-subtle-fg:#ffdcdc;
+  --success:#2fa760; --success-fg:#0e1215; --success-subtle:#0f3d24; --success-subtle-fg:#d0f4dc;
+  --warning:#f0a010; --warning-fg:#0e1215; --warning-subtle:#4a2f00; --warning-subtle-fg:#ffedbd;
+  --info:#3b82f6; --info-fg:#0e1215; --info-subtle:#12295e; --info-subtle-fg:#d9e8ff;
+  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .4);
+  --shadow-md:0 4px 12px -2px rgb(0 0 0 / .5),0 2px 4px -2px rgb(0 0 0 / .4);
+  --shadow-lg:0 16px 32px -8px rgb(0 0 0 / .6),0 4px 8px -4px rgb(0 0 0 / .5);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-block-start:5rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:1rem;line-height:1.8;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.in{max-inline-size:72rem;margin-inline:auto}
+section.band{padding-block:3.5rem}
+.alt{background:var(--surface);border-block:1px solid var(--border)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--accent-fg);background:var(--accent);border:1px solid var(--border);border-radius:999px;padding:.125rem .75rem;font-size:.875rem;font-weight:600}
+.sec-head{display:grid;gap:.5rem;margin-block-end:2rem;max-inline-size:44rem}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.4;font-weight:800}
+.sec-head p{color:var(--muted-fg)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-block-end:1px solid var(--border)}
+.top .in{display:flex;align-items:center;gap:1rem;min-block-size:3.75rem;flex-wrap:wrap;padding-block:.25rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.25rem;color:var(--fg);text-decoration:none}
+.brand svg{color:var(--primary)}
+.brand small{font-family:var(--mono);font-weight:500;font-size:.8125rem;color:var(--muted-fg)}
+.nav{display:flex;gap:.25rem;flex:1;min-inline-size:0}
+.nav a{padding:.375rem .75rem;border-radius:var(--r-md);color:var(--muted-fg);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--muted);color:var(--fg)}
+@media (max-width:760px){.nav{order:3;flex-basis:100%;overflow-x:auto;padding-block-end:.25rem}.top .in{row-gap:0}}
+.note{background:var(--info-subtle);color:var(--info-subtle-fg);border-block-end:1px solid var(--border);font-size:.875rem}
+.note .in{padding-block:.375rem}
+
+/* buttons & controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:2.5rem;padding-inline:1rem;border-radius:var(--r-md);border:1px solid transparent;font-weight:600;line-height:1.4;background:var(--primary);color:var(--primary-fg);transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:var(--raised);color:var(--fg);border-color:var(--border-strong)}
+.btn.secondary:hover{background:var(--muted)}
+.btn.ghost{background:transparent;color:var(--accent-fg)}
+.btn.ghost:hover{background:var(--accent)}
+.btn.danger{background:var(--danger);color:var(--danger-fg)}
+.btn.danger:hover{filter:brightness(.92)}
+.btn.sm{min-block-size:2rem;padding-inline:.75rem;font-size:.875rem}
+.btn.lg{min-block-size:3rem;padding-inline:1.5rem;font-size:1.0625rem}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
+.btn[aria-busy="true"]{pointer-events:none}
+.spin{inline-size:1em;block-size:1em;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.icon-btn{inline-size:2.25rem;block-size:2.25rem;display:grid;place-items:center;border-radius:var(--r-md);border:1px solid var(--border);background:var(--raised);color:var(--fg)}
+.icon-btn:hover{background:var(--muted)}
+.next-i{transform:scaleX(-1)}
+.prev-i{transform:none}
+[dir="ltr"] .next-i{transform:none}
+[dir="ltr"] .prev-i{transform:scaleX(-1)}
+
+/* fields */
+.field{display:grid;gap:.25rem;position:relative;min-inline-size:0}
+.label{font-weight:600;font-size:.9375rem}
+.input{inline-size:100%;min-block-size:2.5rem;padding:.375rem .75rem;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--raised);color:var(--fg);transition:border-color var(--dur)}
+.input:focus-visible{outline:2px solid var(--ring);outline-offset:1px;border-color:var(--ring)}
+.input[aria-invalid="true"]{border-color:var(--danger);background:var(--danger-subtle)}
+.hint{font-size:.8125rem;color:var(--muted-fg);line-height:1.6}
+.err{font-size:.8125rem;color:var(--danger-subtle-fg);font-weight:600;line-height:1.6}
+.err::before{content:"✕ ";font-weight:700}
+.with-btn{display:flex;gap:.5rem}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--r-md);overflow:hidden;background:var(--raised)}
+.seg label{position:relative;display:grid;place-items:center;padding-inline:.875rem;min-block-size:2.5rem;cursor:pointer;font-weight:600;font-size:.9375rem;color:var(--muted-fg)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--primary);color:var(--primary-fg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:-3px}
+.choice{display:flex;gap:.625rem;align-items:flex-start;padding:.625rem .75rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--raised);cursor:pointer}
+.choice:has(input:checked){border-color:var(--primary);background:var(--accent)}
+.choice input{accent-color:var(--primary);inline-size:1.125rem;block-size:1.125rem;margin-block-start:.35rem}
+.choice b{display:block;font-weight:600;line-height:1.6}
+.choice span{font-size:.8125rem;color:var(--muted-fg)}
+.switch{display:inline-flex;align-items:center;gap:.75rem;background:none;border:0;padding:0;text-align:start}
+.switch .track{inline-size:2.75rem;block-size:1.5rem;border-radius:999px;background:var(--border-strong);position:relative;transition:background var(--dur) var(--ease);flex:none}
+.switch .track::after{content:"";position:absolute;inset-block:.1875rem;inset-inline-start:.1875rem;inline-size:1.125rem;border-radius:50%;background:#fff;transition:inset-inline-start var(--dur) var(--ease)}
+.switch[aria-checked="true"] .track{background:var(--primary)}
+.switch[aria-checked="true"] .track::after{inset-inline-start:1.4375rem}
+.check{display:inline-flex;gap:.5rem;align-items:center;cursor:pointer}
+.check input{accent-color:var(--primary);inline-size:1.125rem;block-size:1.125rem}
+
+/* combobox / popover */
+.list{position:absolute;inset-inline:0;inset-block-start:calc(100% + .25rem);z-index:20;max-block-size:14rem;overflow:auto;margin:0;padding:.25rem;list-style:none;background:var(--raised);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg)}
+.list li{padding:.375rem .625rem;border-radius:var(--r-sm);cursor:pointer}
+.list li.is-active{background:var(--accent);color:var(--accent-fg)}
+.list li[aria-selected="true"]::after{content:" ✓";font-weight:700}
+.list li.empty{color:var(--muted-fg);cursor:default}
+.pop{position:absolute;inset-inline-start:0;inset-block-start:calc(100% + .25rem);z-index:30;background:var(--raised);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:.75rem;inline-size:min(20rem,calc(100vw - 2rem))}
+
+/* calendar */
+.cal{inline-size:100%;max-inline-size:21rem;user-select:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-block-end:.5rem}
+.cal-title{font-weight:700}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dow{text-align:center;font-size:.8125rem;color:var(--muted-fg);padding-block:.125rem;font-weight:600}
+.day{inline-size:100%;block-size:2.5rem;display:grid;place-items:center;position:relative;border:1px solid transparent;border-radius:var(--r-md);background:transparent;padding:0;font-variant-numeric:tabular-nums;font-weight:500}
+.day:hover{background:var(--muted)}
+.day.is-fri{color:var(--danger-subtle-fg)}
+.day.is-hol{color:var(--danger-subtle-fg);font-weight:700}
+.day.is-hol::after{content:"";position:absolute;inset-block-end:.2rem;inline-size:.3rem;block-size:.3rem;border-radius:50%;background:var(--danger)}
+.day.is-today{border-color:var(--border-strong)}
+.day.is-range{background:var(--accent);color:var(--accent-fg);border-radius:0}
+.day.is-sel{background:var(--primary);color:var(--primary-fg);font-weight:700}
+.day.is-sel::after{background:var(--primary-fg)}
+.day.is-start{border-start-start-radius:var(--r-md);border-end-start-radius:var(--r-md)}
+.day.is-end{border-start-end-radius:var(--r-md);border-end-end-radius:var(--r-md)}
+.day.is-off{opacity:.38;cursor:not-allowed}
+.day.is-off:hover{background:transparent}
+
+/* hero */
+.hero{padding-block:3rem 3.5rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.5rem;align-items:start}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.35;font-weight:800;margin-block:1rem}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p.lead{font-size:1.125rem;color:var(--muted-fg);max-inline-size:34rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:1.25rem}
+.code{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-block-start:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:.5rem .75rem;direction:ltr}
+.code code{font-family:var(--mono);font-size:.875rem;overflow-x:auto;white-space:nowrap;min-inline-size:0}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:1.25rem}
+
+.card{background:var(--raised);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.25rem}
+.card.lift{box-shadow:var(--shadow-lg)}
+.order h2{font-size:1.25rem;font-weight:800}
+.order .sub{color:var(--muted-fg);font-size:.875rem;margin-block-end:1rem}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.amount-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.amount-row .input{flex:1;min-inline-size:8rem}
+.out{margin-block-start:1rem;border:1px dashed var(--border-strong);border-radius:var(--r-lg);overflow:hidden}
+.out header{display:flex;justify-content:space-between;align-items:center;padding:.375rem .75rem;background:var(--surface);font-size:.8125rem;color:var(--muted-fg);border-block-end:1px solid var(--border)}
+.out pre{margin:0;padding:.75rem;direction:ltr;text-align:left;font-family:var(--mono);font-size:.8125rem;line-height:1.6;overflow-x:auto;color:var(--fg)}
+.form-foot{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-block-start:1.25rem}
+
+/* badges, avatars */
+.badge{display:inline-flex;align-items:center;gap:.375rem;padding:0 .625rem;border-radius:999px;font-size:.8125rem;font-weight:600;line-height:1.7;background:var(--muted);color:var(--fg)}
+.badge.success{background:var(--success-subtle);color:var(--success-subtle-fg)}
+.badge.warning{background:var(--warning-subtle);color:var(--warning-subtle-fg)}
+.badge.danger{background:var(--danger-subtle);color:var(--danger-subtle-fg)}
+.badge.info{background:var(--info-subtle);color:var(--info-subtle-fg)}
+.badge.brand{background:var(--accent);color:var(--accent-fg)}
+.badge i{inline-size:.4rem;block-size:.4rem;border-radius:50%;background:currentColor}
+.avatars{display:flex}
+.avatar{inline-size:2.5rem;block-size:2.5rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9375rem;border:2px solid var(--raised);margin-inline-start:-.5rem;background:var(--accent);color:var(--accent-fg)}
+.avatars .avatar:first-child{margin-inline-start:0}
+.avatar.b{background:var(--info-subtle);color:var(--info-subtle-fg)}
+.avatar.c{background:var(--warning-subtle);color:var(--warning-subtle-fg)}
+.avatar.d{background:var(--success-subtle);color:var(--success-subtle-fg)}
+.avatar.m{background:var(--muted);color:var(--fg)}
+
+/* component gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1rem}
+.comp{display:flex;flex-direction:column;gap:1rem}
+.comp header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.comp h3{font-size:1.0625rem;font-weight:700}
+.stage{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;min-block-size:5rem}
+.copy{font-size:.8125rem;padding:.125rem .625rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted-fg)}
+.copy:hover{color:var(--fg);border-color:var(--border-strong)}
+.tabs [role="tablist"]{display:flex;gap:.25rem;border-block-end:1px solid var(--border)}
+.tabs [role="tab"]{background:none;border:0;border-block-end:2px solid transparent;padding:.375rem .75rem;color:var(--muted-fg);font-weight:600;margin-block-end:-1px}
+.tabs [role="tab"][aria-selected="true"]{color:var(--primary);border-block-end-color:var(--primary)}
+.tabs [role="tabpanel"]{padding-block-start:.75rem;font-size:.9375rem;color:var(--muted-fg);min-block-size:4.5rem}
+.pager{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}
+.pager button{min-inline-size:2.25rem;block-size:2.25rem;border-radius:var(--r-md);border:1px solid var(--border);background:var(--raised);font-variant-numeric:tabular-nums;display:grid;place-items:center;padding-inline:.375rem}
+.pager button:hover{background:var(--muted)}
+.pager button[aria-current="page"]{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);font-weight:700}
+.pager button[disabled]{opacity:.4;pointer-events:none}
+.pager .dots{padding-inline:.25rem;color:var(--muted-fg)}
+.tipwrap{position:relative;display:inline-block}
+.tip{position:absolute;inset-block-end:calc(100% + .5rem);inset-inline-start:50%;translate:50% 0;white-space:nowrap;background:var(--fg);color:var(--bg);font-size:.8125rem;padding:.125rem .625rem;border-radius:var(--r-md);opacity:0;pointer-events:none;transition:opacity var(--dur);z-index:5}
+[dir="ltr"] .tip{translate:-50% 0}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{opacity:1}
+.skel{border-radius:var(--r-md);background:linear-gradient(90deg,var(--muted) 25%,var(--border) 50%,var(--muted) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.profile{display:flex;gap:.75rem;align-items:center;inline-size:100%}
+.profile .lines{display:grid;gap:.5rem;flex:1}
+dialog{border:1px solid var(--border);border-radius:var(--r-xl);background:var(--raised);color:var(--fg);padding:1.25rem;box-shadow:var(--shadow-lg);max-inline-size:min(28rem,calc(100vw - 2rem));inline-size:100%}
+dialog::backdrop{background:var(--overlay)}
+dialog h3{font-size:1.125rem;font-weight:800;margin-block-end:.5rem}
+dialog p{color:var(--muted-fg)}
+dialog .actions{display:flex;gap:.5rem;justify-content:flex-start;margin-block-start:1.25rem}
+dialog.drawer{position:fixed;inset-block:0;inset-inline-start:0;inset-inline-end:auto;margin:0;block-size:100dvh;max-block-size:none;border-radius:0;border-block:0;border-inline-start:0;inline-size:min(22rem,88vw)}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:pop .2s var(--ease)}
+  dialog.drawer[open]{animation:slide .26s var(--ease)}
+}
+@keyframes pop{from{opacity:0;transform:translateY(.5rem) scale(.98)}}
+@keyframes slide{from{transform:translateX(100%)}}
+[dir="ltr"] dialog.drawer[open]{animation-name:slide-l}
+@keyframes slide-l{from{transform:translateX(-100%)}}
+.drawer nav{display:grid;gap:.25rem;margin-block-start:1rem}
+.drawer nav a{padding:.5rem .75rem;border-radius:var(--r-md);color:var(--fg);text-decoration:none}
+.drawer nav a:hover{background:var(--muted)}
+#toasts{position:fixed;z-index:80;inset-inline:0;inset-block-end:0;display:grid;justify-items:center;gap:.5rem;padding:1rem;padding-block-end:calc(1rem + env(safe-area-inset-bottom,0px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:.75rem;align-items:center;background:var(--fg);color:var(--bg);border-radius:var(--r-lg);padding:.625rem 1rem;box-shadow:var(--shadow-lg);max-inline-size:min(26rem,100%);font-weight:500}
+.toast.ok::before{content:"✓";font-weight:800;color:var(--success)}
+.toast.bad::before{content:"!";font-weight:800;color:var(--danger)}
+@media (prefers-reduced-motion:no-preference){.toast{animation:pop .24s var(--ease)}}
+
+/* calendar playground */
+.cal-lab{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:860px){.cal-lab{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:.75rem}
+.fact{display:grid;gap:.125rem;padding-block-end:.75rem;border-block-end:1px solid var(--border)}
+.fact:last-child{border:0;padding:0}
+.fact dt{font-size:.8125rem;color:var(--muted-fg);font-weight:600}
+.fact dd{margin:0;font-weight:600}
+.fact .ltr{font-family:var(--mono);font-size:.875rem}
+.years{display:flex;flex-wrap:wrap;gap:.5rem}
+kbd{font-family:var(--mono);font-size:.8125rem;background:var(--muted);border:1px solid var(--border);border-block-end-width:2px;border-radius:var(--r-sm);padding:0 .375rem}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.25rem 1.5rem;font-size:.875rem;color:var(--muted-fg);margin-block-start:1rem}
+.tbl{overflow-x:auto;margin-block-start:1.5rem;border:1px solid var(--border);border-radius:var(--r-lg)}
+.tbl table{border-collapse:collapse;inline-size:100%;min-inline-size:34rem;font-size:.875rem}
+.tbl th,.tbl td{padding:.5rem .875rem;text-align:start;border-block-end:1px solid var(--border);vertical-align:top}
+.tbl th{background:var(--surface);font-weight:700}
+.tbl tr:last-child td{border:0}
+.tbl code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.8125rem}
+
+/* text lab */
+.text-lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:760px){.text-lab{grid-template-columns:minmax(0,1fr)}}
+textarea.input{min-block-size:7rem;resize:vertical;line-height:1.9}
+.result{min-block-size:7rem;white-space:pre-wrap;background:var(--accent);color:var(--accent-fg);border:1px solid var(--border);border-radius:var(--r-md);padding:.5rem .75rem;line-height:1.9}
+.samples{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:.75rem}
+
+/* comparison */
+.cmp{display:grid;gap:.75rem}
+.cmp-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:.75rem;align-items:stretch}
+@media (max-width:860px){.cmp-row{grid-template-columns:minmax(0,1fr)}}
+.cmp-row>h3{font-size:1rem;font-weight:700;align-self:center}
+.cell{border:1px solid var(--border);border-radius:var(--r-lg);padding:.75rem 1rem;background:var(--raised);display:grid;gap:.25rem;align-content:start}
+.cell.good{border-color:var(--primary);background:var(--accent)}
+.cell .tag{display:inline-flex;gap:.375rem;align-items:center;font-size:.8125rem;font-weight:700}
+.cell.bad .tag{color:var(--danger-subtle-fg)}
+.cell.good .tag{color:var(--accent-fg)}
+.cell code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:left;font-size:.8125rem;background:var(--muted);border-radius:var(--r-sm);padding:.125rem .5rem;overflow-x:auto}
+.cell.good code{background:var(--bg)}
+.cmp-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:.75rem;font-weight:800}
+@media (max-width:860px){.cmp-head{display:none}}
+.icon-demo{display:inline-flex;align-items:center;border:1px solid var(--border-strong);border-radius:var(--r-md);padding:.25rem .75rem;font-weight:600;background:var(--raised)}
+.icon-demo svg{outline:1px dashed var(--danger)}
+.bad-icon{margin-right:.6rem} /* hard-coded physical margin, as most libraries ship it */
+.good-icon{margin-inline-end:.6rem}
+
+footer.band{padding-block:2.5rem;border-block-start:1px solid var(--border);color:var(--muted-fg);font-size:.9375rem}
+footer .in{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a{color:var(--accent-fg);font-weight:600}
+</style>
+
+<div id="app" dir="rtl" lang="fa">
+<script>document.documentElement.dir='rtl';document.documentElement.lang='fa';</script>
+
+<header class="top band">
+  <div class="in">
+    <a class="brand" href="#top" aria-label="ماهک، صفحه اول">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      ماهک <small class="ltr">mahak</small>
+    </a>
+    <nav class="nav" aria-label="بخش‌های صفحه">
+      <a href="#demo">دمو زنده</a>
+      <a href="#components">کامپوننت‌ها</a>
+      <a href="#calendar">تقویم شمسی</a>
+      <a href="#text">متن و اعداد</a>
+      <a href="#why">چرا ماهک؟</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="تغییر تم روشن و تاریک" aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+<div class="note band"><div class="in">پروتوتایپ HTML از سایت داک. ظاهر و رفتار همین است؛ نسخه نهایی با Next.js و پکیج‌های <span class="ltr">@mahak/*</span> ساخته می‌شود.</div></div>
+
+<main id="top">
+<section class="hero band">
+  <div class="in hero-grid">
+    <div>
+      <span class="eyebrow">کتابخانه React متن‌باز · RTL از پایه</span>
+      <h1>رابط‌های فارسی، <em>همان‌طور که باید باشند.</em></h1>
+      <p class="lead">تقویم شمسی با کبیسه درست، ورودی عددی که ارقام فارسی را می‌فهمد، جستجوی بی‌دردسر با «ی» و «ک» و چیدمان واقعاً راست‌به‌چپ. فرم کنار این متن را امتحان کنید؛ همه‌چیزش همین حالا کار می‌کند.</p>
+      <div class="chips">
+        <span class="badge brand">تقویم شمسی</span><span class="badge brand">اعداد فارسی</span><span class="badge brand">نرمال‌سازی متن</span><span class="badge brand">تم روشن و تاریک</span><span class="badge brand">کیبورد و ARIA</span>
+      </div>
+      <div class="code"><code>pnpm add @mahak/ui @mahak/tokens</code><button class="copy" type="button" data-copy="pnpm add @mahak/ui @mahak/tokens">کپی کد</button></div>
+      <div class="cta">
+        <a class="btn lg" href="#components">دیدن کامپوننت‌ها</a>
+        <a class="btn lg secondary" href="#why">چرا ماهک؟</a>
+      </div>
+    </div>
+
+    <div id="demo" class="card lift order">
+      <h2>ثبت سفارش</h2>
+      <p class="sub">داده‌های نمونه از پیش پر شده‌اند. هر فیلد را عوض کنید و خروجی استاندارد را پایین ببینید.</p>
+      <form id="order" novalidate>
+        <div class="fgrid">
+          <div class="field full">
+            <label class="label" for="f-name">نام و نام خانوادگی</label>
+            <input class="input" id="f-name" autocomplete="off" aria-describedby="e-name">
+            <p class="err" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-mobile">شماره موبایل</label>
+            <input class="input" id="f-mobile" inputmode="numeric" autocomplete="off" aria-describedby="h-mobile e-mobile">
+            <p class="hint" id="h-mobile">ارقام فارسی، عربی و انگلیسی پذیرفته می‌شود.</p>
+            <p class="err" id="e-mobile" hidden></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-city">شهر</label>
+            <input class="input" id="f-city" role="combobox" aria-expanded="false" aria-controls="city-list" aria-autocomplete="list" autocomplete="off" aria-describedby="h-city e-city" placeholder="جستجو…">
+            <ul class="list" id="city-list" role="listbox" aria-label="فهرست شهرها" hidden></ul>
+            <p class="hint" id="h-city">«كرمان» و «يزد» با ك و ي عربی هم پیدا می‌شوند.</p>
+            <p class="err" id="e-city" hidden></p>
+          </div>
+          <div class="field full">
+            <label class="label" for="f-amount">مبلغ سفارش</label>
+            <div class="amount-row">
+              <input class="input" id="f-amount" inputmode="numeric" autocomplete="off" aria-describedby="h-amount e-amount">
+              <div class="seg" role="radiogroup" aria-label="واحد پول">
+                <label><input type="radio" name="unit" value="toman" checked>تومان</label>
+                <label><input type="radio" name="unit" value="rial">ریال</label>
+              </div>
+            </div>
+            <p class="hint" id="h-amount"></p>
+            <p class="err" id="e-amount" hidden></p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-date">تاریخ تحویل</label>
+            <div class="with-btn">
+              <input class="input" id="f-date" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۹/۱۰" aria-describedby="h-date e-date">
+              <button class="icon-btn" id="date-open" type="button" aria-label="باز کردن تقویم" aria-haspopup="dialog" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </button>
+            </div>
+            <div class="pop" id="date-pop" role="dialog" aria-label="انتخاب تاریخ تحویل" hidden><div id="date-cal"></div></div>
+            <p class="hint" id="h-date">دستی هم می‌توانید بنویسید.</p>
+            <p class="err" id="e-date" hidden></p>
+          </div>
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend class="label" style="padding:0">روش ارسال</legend>
+            <div style="display:grid;gap:.5rem">
+              <label class="choice"><input type="radio" name="ship" value="standard" checked><div><b>عادی</b><span>۳ تا ۵ روز کاری</span></div></label>
+              <label class="choice"><input type="radio" name="ship" value="express"><div><b>پیشتاز</b><span>۱ تا ۲ روز کاری</span></div></label>
+            </div>
+          </fieldset>
+          <div class="full">
+            <button class="switch" id="f-gift" type="button" role="switch" aria-checked="false"><span class="track" aria-hidden="true"></span><span>بسته‌بندی هدیه</span></button>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn lg" id="submit" type="submit">ثبت سفارش</button>
+          <span class="hint">این فرم فقط نمونه است و جایی ارسال نمی‌شود.</span>
+        </div>
+      </form>
+      <div class="out">
+        <header><span>خروجی استاندارد</span><span class="badge" id="out-state">زنده</span></header>
+        <pre id="out" aria-live="polite"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="components">
+  <div class="in">
+    <div class="sec-head">
+      <h2>کامپوننت‌ها، آماده و قابل‌امتحان</h2>
+      <p>هر کارت یک کامپوننت واقعی با رفتار کامل است. «کپی کد» نمونه استفاده را برمی‌دارد. آیکون‌های جهت‌دار در راست‌به‌چپ خودکار آینه می‌شوند.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="band" id="calendar">
+  <div class="in">
+    <div class="sec-head">
+      <h2>تقویم شمسی با منطق خودش</h2>
+      <p>بدون کتابخانه سنگین. تبدیل تاریخ، کبیسه و طول ماه‌ها با الگوریتم داخلی محاسبه می‌شود. یک بازه انتخاب کنید یا با کیبورد بگردید.</p>
+    </div>
+    <div class="cal-lab">
+      <div class="card"><div id="range-cal"></div></div>
+      <div class="card">
+        <dl class="facts" id="facts"></dl>
+        <p class="label" style="margin-block-start:1rem">پرش به اسفندِ سال…</p>
+        <div class="years" id="years"></div>
+      </div>
+    </div>
+    <div class="keys" aria-label="میان‌برهای کیبورد">
+      <span><kbd>→</kbd> روز قبل · <kbd>←</kbd> روز بعد</span>
+      <span><kbd>↑</kbd> هفته قبل · <kbd>↓</kbd> هفته بعد</span>
+      <span><kbd>PageUp</kbd> ماه قبل · <kbd>PageDown</kbd> ماه بعد</span>
+      <span><kbd>Home</kbd> شنبه · <kbd>End</kbd> جمعه</span>
+      <span><kbd>Enter</kbd> انتخاب</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <caption class="sr">پراپ‌های DatePicker</caption>
+        <thead><tr><th>پراپ</th><th>نوع</th><th>پیش‌فرض</th><th>توضیح</th></tr></thead>
+        <tbody>
+          <tr><td><code>mode</code></td><td><code>'single' | 'range'</code></td><td><code>'single'</code></td><td>انتخاب تک‌روز یا بازه</td></tr>
+          <tr><td><code>holidays</code></td><td><code>(y, m, d) =&gt; string | undefined</code></td><td><code>—</code></td><td>تعطیلات را از بیرون تزریق کنید؛ نام تعطیلی برچسب روز می‌شود</td></tr>
+          <tr><td><code>minDate / maxDate</code></td><td><code>JalaliDate</code></td><td><code>—</code></td><td>روزهای خارج از بازه غیرفعال می‌شوند</td></tr>
+          <tr><td><code>onChange</code></td><td><code>(value) =&gt; void</code></td><td><code>—</code></td><td>مقدار شمسی و معادل میلادی ISO</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="text">
+  <div class="in">
+    <div class="sec-head">
+      <h2>متن و اعداد فارسی</h2>
+      <p>متنی با «ي» و «ك» عربی، اعراب، کشیده و ارقام مختلط بنویسید. خروجی همان چیزی است که جستجو و ذخیره‌سازی باید ببینند.</p>
+    </div>
+    <div class="text-lab card">
+      <div class="field">
+        <label class="label" for="t-in">متن ورودی</label>
+        <textarea class="input" id="t-in" spellcheck="false">كتاب‌هاي مُحَمَّد ـــ يزد و كرمان، ١٢٣ و ۴۵۶ و 789</textarea>
+        <div class="samples" id="samples"></div>
+      </div>
+      <div class="field">
+        <span class="label" id="t-out-l">نرمال‌شده</span>
+        <div class="result" id="t-out" role="status" aria-labelledby="t-out-l"></div>
+        <p class="hint" id="t-stat"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="in">
+    <div class="sec-head">
+      <h2>چرا ماهک؟</h2>
+      <p>مقایسه کنار هم با یک کتابخانه معمولی که برای انگلیسی نوشته شده. ردیف‌های اول با کد واقعی همین صفحه اجرا می‌شوند.</p>
+    </div>
+    <div class="cmp" id="cmp"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <span>ماهک · مجوز MIT · ساخته‌شده برای رابط‌های فارسی</span>
+    <span><a href="https://github.com/YOUR_GITHUB_USERNAME/mahak" rel="noopener">GitHub</a> · <a href="https://www.npmjs.com/package/@mahak/ui" rel="noopener">npm</a></span>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-t">
+  <h3 id="modal-t">حذف سفارش؟</h3>
+  <p>این کار قابل بازگشت نیست. فوکوس داخل مودال می‌ماند و با Esc بسته می‌شود.</p>
+  <div class="actions"><button class="btn danger" type="button" data-close="modal">حذف</button><button class="btn secondary" type="button" data-close="modal" autofocus>انصراف</button></div>
+</dialog>
+<dialog id="drawer" class="drawer" aria-labelledby="drawer-t">
+  <h3 id="drawer-t">منو</h3>
+  <p>کشو از سمت شروع باز می‌شود: راست در فارسی، چپ در انگلیسی.</p>
+  <nav aria-label="منوی کشو"><a href="#demo" data-close="drawer">دمو زنده</a><a href="#calendar" data-close="drawer">تقویم شمسی</a><a href="#why" data-close="drawer">چرا ماهک؟</a></nav>
+  <div class="actions"><button class="btn secondary" type="button" data-close="drawer">بستن</button></div>
+</dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const FA='۰۱۲۳۴۵۶۷۸۹', AR='٠١٢٣٤٥٦٧٨٩';
+const toFa=v=>String(v).replace(/\d/g,d=>FA[+d]);
+const toEn=v=>String(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const group=n=>toFa(n.toLocaleString('en-US')).replace(/,/g,'٬');
+const pad2=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* text normalisation: Arabic ي ك ى → ی ک, marks and tatweel removed */
+const normalizeText=s=>String(s).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ً-ٰٟـ]/g,'');
+const normSearch=s=>normalizeText(toEn(s)).trim().toLowerCase();
+
+/*JAL-START*/
+const div=(a,b)=>Math.trunc(a/b), mod=(a,b)=>a-Math.trunc(a/b)*b;
+const BREAKS=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function jalCal(jy){
+  const bl=BREAKS.length, gy=jy+621;
+  let leapJ=-14, jp=BREAKS[0], jm, jump=0, n, i;
+  if(jy<jp||jy>=BREAKS[bl-1]) throw new RangeError('Invalid Jalali year');
+  for(i=1;i<bl;i+=1){
+    jm=BREAKS[i]; jump=jm-jp;
+    if(jy<jm) break;
+    leapJ+=div(jump,33)*8+div(mod(jump,33),4);
+    jp=jm;
+  }
+  n=jy-jp;
+  leapJ+=div(n,33)*8+div(mod(n,33)+3,4);
+  if(mod(jump,33)===4&&jump-n===4) leapJ+=1;
+  const leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;
+  const march=20+leapJ-leapG;
+  if(jump-n<6) n=n-jump+div(jump+4,33)*33;
+  let leap=mod(mod(n+1,33)-1,4);
+  if(leap===-1) leap=4;
+  return {leap,gy,march};
+}
+function g2d(gy,gm,gd){
+  let d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;
+  d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  let j=4*jdn+139361631;
+  j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;
+  const i=div(mod(j,1461),4)*5+308;
+  const gd=div(mod(i,153),5)+1, gm=mod(div(i,153),12)+1, gy=div(j,1461)-100100+div(8-gm,6);
+  return {gy,gm,gd};
+}
+function j2d(jy,jm,jd){
+  const r=jalCal(jy);
+  return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1;
+}
+function d2j(jdn){
+  const gy=d2g(jdn).gy; let jy=gy-621;
+  const r=jalCal(jy), jdn1f=g2d(gy,3,r.march);
+  let k=jdn-jdn1f, jm, jd;
+  if(k>=0){
+    if(k<=185){ jm=1+div(k,31); jd=mod(k,31)+1; return {jy,jm,jd}; }
+    k-=186;
+  } else { jy-=1; k+=179; if(r.leap===1) k+=1; }
+  jm=7+div(k,30); jd=mod(k,30)+1;
+  return {jy,jm,jd};
+}
+const isLeap=jy=>jalCal(jy).leap===0;
+const monthLength=(jy,jm)=>jm<=6?31:jm<=11?30:(isLeap(jy)?30:29);
+const weekday=jdn=>mod(jdn+2,7); /* 0 = Saturday … 6 = Friday */
+/*JAL-END*/
+
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const DOW=['ش','ی','د','س','چ','پ','ج'];
+const nowJ=()=>{const n=new Date();return g2d(n.getFullYear(),n.getMonth()+1,n.getDate());};
+const TODAY=nowJ();
+const iso=j=>{const g=d2g(j);return `${g.gy}-${pad2(g.gm)}-${pad2(g.gd)}`;};
+const fmtJ=(j,fa=true)=>{const x=d2j(j);const s=`${x.jy}/${pad2(x.jm)}/${pad2(x.jd)}`;return fa?toFa(s):s;};
+const fmtLong=j=>{const x=d2j(j);return `${DAYS[weekday(j)]} ${toFa(x.jd)} ${MONTHS[x.jm-1]} ${toFa(x.jy)}`;};
+
+/* Injected holidays: only the fixed solar ones. Lunar holidays are supplied by the app. */
+const HOL={'1/1':'نوروز','1/2':'نوروز','1/3':'نوروز','1/4':'نوروز','1/12':'روز جمهوری اسلامی','1/13':'سیزده‌به‌در','3/14':'رحلت امام خمینی','3/15':'قیام ۱۵ خرداد','11/22':'پیروزی انقلاب اسلامی','12/29':'ملی شدن صنعت نفت'};
+const holidayOf=j=>{const x=d2j(j);return HOL[x.jm+'/'+x.jd];};
+
+/* ---------- toast, copy, theme ---------- */
+function toast(msg,kind='ok'){
+  const el=document.createElement('div'); el.className='toast '+kind; el.textContent=msg;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>el.remove(),4200);
+}
+async function copyText(text,btn){
+  const old=btn.textContent; let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }
+  catch(_){
+    try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove(); }catch(__){ ok=false; }
+  }
+  btn.textContent=ok?'کپی شد ✓':'دستی کپی کنید';
+  setTimeout(()=>{btn.textContent=old;},1800);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]'); if(b) copyText(b.dataset.copy,b);});
+
+const themeBtn=$('#theme');
+function isDark(){const t=document.documentElement.dataset.theme; return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+function syncTheme(){themeBtn.setAttribute('aria-pressed',String(isDark()));}
+themeBtn.addEventListener('click',()=>{document.documentElement.dataset.theme=isDark()?'light':'dark';syncTheme();});
+syncTheme();
+
+/* ---------- calendar ---------- */
+const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+let calSeq=0;
+function createCalendar(root,o){
+  const opts=Object.assign({mode:'single',isDisabled:()=>false,onChange(){}},o);
+  const id='cal'+(++calSeq);
+  const start=d2j(opts.initial||TODAY);
+  let view={y:start.jy,m:start.jm}, focus=opts.initial||TODAY, sel={start:opts.selected||null,end:null};
+
+  function render(refocus){
+    const first=j2d(view.y,view.m,1), len=monthLength(view.y,view.m), lead=weekday(first);
+    const inView=d2j(focus); if(inView.jy!==view.y||inView.jm!==view.m) focus=first;
+    let rows='', cells=[];
+    for(let i=0;i<lead;i++) cells.push('<div role="gridcell"></div>');
+    for(let d=1;d<=len;d++){
+      const j=first+d-1, hol=holidayOf(j), wd=weekday(j), off=opts.isDisabled(j);
+      const inRange=sel.start&&sel.end&&j>sel.start&&j<sel.end;
+      const isStart=sel.start===j, isEnd=sel.end===j||(opts.mode==='single'&&sel.start===j);
+      const cls=['day', j===TODAY&&'is-today', hol&&'is-hol', wd===6&&'is-fri', off&&'is-off',
+        (isStart||isEnd)&&'is-sel', inRange&&'is-range', sel.end&&isStart&&'is-start', sel.end&&isEnd&&'is-end'].filter(Boolean).join(' ');
+      const label=fmtLong(j)+(hol?`، تعطیل: ${hol}`:'')+(j===TODAY?'، امروز':'');
+      cells.push(`<div role="gridcell" aria-selected="${isStart||isEnd||inRange}"><button type="button" class="${cls}" data-j="${j}" tabindex="${j===focus?0:-1}" aria-label="${esc(label)}"${off?' aria-disabled="true"':''}${hol?` title="${esc(hol)}"`:''}>${toFa(d)}</button></div>`);
+    }
+    while(cells.length%7) cells.push('<div role="gridcell"></div>');
+    for(let i=0;i<cells.length;i+=7) rows+=`<div class="wk" role="row">${cells.slice(i,i+7).join('')}</div>`;
+    root.innerHTML=`<div class="cal">
+      <div class="cal-head">
+        <button type="button" class="icon-btn" data-nav="-1" aria-label="ماه قبل"><span class="prev-i">${CHEV}</span></button>
+        <div class="cal-title" id="${id}-t" aria-live="polite">${MONTHS[view.m-1]} ${toFa(view.y)}</div>
+        <button type="button" class="icon-btn" data-nav="1" aria-label="ماه بعد"><span class="next-i">${CHEV}</span></button>
+      </div>
+      <div role="grid" aria-labelledby="${id}-t">
+        <div class="wk" role="row">${DOW.map((d,i)=>`<div class="dow" role="columnheader" aria-label="${DAYS[i]}">${d}</div>`).join('')}</div>
+        ${rows}
+      </div></div>`;
+    if(refocus){const b=$(`[data-j="${focus}"]`,root); if(b) b.focus();}
+  }
+  function go(j,refocus=true){focus=j;const x=d2j(j);view={y:x.jy,m:x.jm};render(refocus);}
+  function shiftMonth(n,refocus){
+    let m=view.m+n,y=view.y; while(m>12){m-=12;y++;} while(m<1){m+=12;y--;}
+    const x=d2j(focus), d=Math.min(x.jd,monthLength(y,m)); go(j2d(y,m,d),refocus);
+  }
+  function pick(j){
+    if(opts.isDisabled(j)) return;
+    if(opts.mode==='single') sel={start:j,end:null};
+    else if(!sel.start||sel.end) sel={start:j,end:null};
+    else if(j<sel.start) sel={start:j,end:null};
+    else sel={start:sel.start,end:j};
+    focus=j; render(true); opts.onChange({start:sel.start,end:sel.end});
+  }
+  root.addEventListener('click',e=>{
+    const n=e.target.closest('[data-nav]'); if(n){shiftMonth(+n.dataset.nav,false);return;}
+    const b=e.target.closest('.day'); if(b) pick(+b.dataset.j);
+  });
+  root.addEventListener('keydown',e=>{
+    if(!e.target.classList.contains('day')) return;
+    const x=d2j(focus); let next=null;
+    /* In RTL the start side is the right, so → goes back in time. */
+    switch(e.key){
+      case 'ArrowRight': next=focus-1; break;
+      case 'ArrowLeft': next=focus+1; break;
+      case 'ArrowUp': next=focus-7; break;
+      case 'ArrowDown': next=focus+7; break;
+      case 'Home': next=focus-weekday(focus); break;
+      case 'End': next=focus+(6-weekday(focus)); break;
+      case 'PageUp': e.preventDefault(); shiftMonth(e.shiftKey?-12:-1,true); return;
+      case 'PageDown': e.preventDefault(); shiftMonth(e.shiftKey?12:1,true); return;
+      default: return;
+    }
+    e.preventDefault(); go(next,true);
+  });
+  render(false);
+  return {
+    get sel(){return sel;},
+    setSelected(j){sel={start:j,end:null}; go(j,false);},
+    view(y,m){view={y,m}; focus=j2d(y,m,1); render(false);},
+    focusDay(){const b=$('.day[tabindex="0"]',root); if(b) b.focus();},
+    rerender:render
+  };
+}
+
+/* ---------- order form ---------- */
+const CITIES=['تهران','مشهد','اصفهان','شیراز','تبریز','کرج','قم','اهواز','کرمانشاه','ارومیه','رشت','زاهدان','کرمان','همدان','یزد','اردبیل','بندرعباس','اراک','زنجان','سنندج','قزوین','گرگان','ساری','بجنورد','بوشهر','ایلام','خرم‌آباد','سمنان'];
+const form={name:'سارا احمدی',mobile:'۰۹۱۲۳۴۵۶۷۸۹',city:'تهران',amount:1250000,unit:'toman',date:TODAY+3,shipping:'standard',gift:false};
+const E={name:$('#f-name'),mobile:$('#f-mobile'),city:$('#f-city'),amount:$('#f-amount'),date:$('#f-date')};
+
+function setErr(key,msg){
+  const el=$('#e-'+key), inp=E[key];
+  el.hidden=!msg; el.textContent=msg||''; inp.setAttribute('aria-invalid',msg?'true':'false');
+}
+const mobileDigits=()=>toEn(form.mobile).replace(/\D/g,'');
+const mobileOk=()=>/^09\d{9}$/.test(mobileDigits());
+
+function parseJalaliInput(str){
+  const s=toEn(str).trim().replace(/[\-.٫]/g,'/');
+  if(!s) return {error:'تاریخ تحویل را وارد کنید.'};
+  const m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  if(!m) return {error:'تاریخ را به شکل ۱۴۰۵/۰۹/۱۰ وارد کنید.'};
+  const y=+m[1], mo=+m[2], d=+m[3];
+  if(y<1300||y>1500) return {error:'سال باید بین ۱۳۰۰ تا ۱۵۰۰ باشد.'};
+  if(mo<1||mo>12) return {error:'ماه باید بین ۱ تا ۱۲ باشد.'};
+  const len=monthLength(y,mo);
+  if(d<1||d>len) return {error:`${MONTHS[mo-1]} ${toFa(y)} فقط ${toFa(len)} روز دارد.`};
+  const j=j2d(y,mo,d);
+  if(j<=TODAY) return {error:'تاریخ تحویل باید از فردا به بعد باشد.',j};
+  return {j};
+}
+
+function snapshot(){
+  return {
+    name:form.name.trim()||null,
+    mobile:mobileOk()?mobileDigits():null,
+    city:form.city,
+    amount:form.amount,
+    currency:form.unit==='toman'?'IRT':'IRR',
+    deliveryDate:form.date?iso(form.date):null,
+    deliveryDateJalali:form.date?fmtJ(form.date,false):null,
+    shipping:form.shipping,
+    giftWrap:form.gift
+  };
+}
+function paintOut(){ $('#out').textContent=JSON.stringify(snapshot(),null,2); }
+function paintAmountHint(){
+  const h=$('#h-amount'), a=form.amount;
+  if(a===null){h.textContent='فقط عدد؛ جداکننده هزارگان خودکار اضافه می‌شود.';return;}
+  h.textContent=form.unit==='toman'?`معادل ${group(a*10)} ریال`:`معادل ${group(Math.floor(a/10))} تومان`;
+}
+
+/* name */
+E.name.value=form.name;
+E.name.addEventListener('input',()=>{form.name=E.name.value;paintOut();});
+E.name.addEventListener('blur',()=>setErr('name',form.name.trim().length>=3?'':'نام را کامل وارد کنید.'));
+
+/* mobile: digits normalise on the fly */
+E.mobile.value=form.mobile;
+E.mobile.addEventListener('input',()=>{
+  const pos=E.mobile.selectionStart;
+  const v=toFa(toEn(E.mobile.value).replace(/\D/g,'').slice(0,11));
+  E.mobile.value=v; form.mobile=v;
+  try{E.mobile.setSelectionRange(pos,pos);}catch(_){}
+  paintOut();
+});
+E.mobile.addEventListener('blur',()=>setErr('mobile',mobileOk()?'':'شماره باید ۱۱ رقم و با ۰۹ شروع شود.'));
+
+/* number input */
+E.amount.value=group(form.amount);
+E.amount.addEventListener('input',()=>{
+  const raw=E.amount.value, pos=E.amount.selectionStart??raw.length;
+  const before=toEn(raw.slice(0,pos)).replace(/\D/g,'').length;
+  const digits=toEn(raw).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,13);
+  form.amount=digits===''?null:Number(digits);
+  const text=form.amount===null?'':group(form.amount);
+  E.amount.value=text;
+  let seen=0, idx=0;
+  if(before>0){for(idx=0;idx<text.length&&seen<before;idx++){if(FA.includes(text[idx])) seen++;}}
+  try{E.amount.setSelectionRange(idx,idx);}catch(_){}
+  paintAmountHint(); paintOut();
+});
+E.amount.addEventListener('blur',()=>setErr('amount',form.amount?'':'مبلغ را وارد کنید.'));
+$$('input[name="unit"]').forEach(r=>r.addEventListener('change',()=>{form.unit=r.value;paintAmountHint();paintOut();}));
+
+/* shipping, gift */
+$$('input[name="ship"]').forEach(r=>r.addEventListener('change',()=>{form.shipping=r.value;paintOut();}));
+$('#f-gift').addEventListener('click',e=>{
+  form.gift=!form.gift; e.currentTarget.setAttribute('aria-checked',String(form.gift)); paintOut();
+});
+
+/* combobox */
+(function(){
+  const input=E.city, list=$('#city-list'); let items=[], active=-1;
+  const open=()=>{list.hidden=false;input.setAttribute('aria-expanded','true');};
+  const close=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');};
+  function draw(){
+    list.innerHTML=items.length
+      ?items.map((c,i)=>`<li role="option" id="city-opt-${i}" data-i="${i}" aria-selected="${c===form.city}" class="${i===active?'is-active':''}">${c}</li>`).join('')
+      :'<li class="empty" role="presentation">شهری با این نام پیدا نشد</li>';
+    if(active>=0){input.setAttribute('aria-activedescendant','city-opt-'+active);const el=$('#city-opt-'+active);if(el) el.scrollIntoView({block:'nearest'});}
+    else input.removeAttribute('aria-activedescendant');
+  }
+  const rank=(c,q)=>normSearch(c)===q?0:normSearch(c).startsWith(q)?1:2;
+  function filter(){const q=normSearch(input.value);items=CITIES.filter(c=>!q||normSearch(c).includes(q)).sort((a,b)=>q?rank(a,q)-rank(b,q):0);active=items.length?0:-1;draw();}
+  function choose(c){form.city=c;input.value=c;setErr('city','');close();paintOut();}
+  input.value=form.city;
+  input.addEventListener('input',()=>{form.city=null;open();filter();paintOut();});
+  input.addEventListener('focus',()=>{if(input.value===form.city){items=CITIES.slice();active=Math.max(0,items.indexOf(form.city));draw();}});
+  input.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();if(list.hidden){filter();open();}else if(items.length){active=(active+1)%items.length;draw();}}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(items.length){active=(active-1+items.length)%items.length;draw();}}
+    else if(e.key==='Enter'&&!list.hidden&&active>=0){e.preventDefault();choose(items[active]);}
+    else if(e.key==='Escape'&&!list.hidden){e.preventDefault();close();}
+  });
+  list.addEventListener('mousedown',e=>{const li=e.target.closest('[data-i]'); if(li){e.preventDefault();choose(items[+li.dataset.i]);}});
+  input.addEventListener('blur',()=>{
+    close();
+    const hit=CITIES.find(c=>normSearch(c)===normSearch(input.value));
+    if(hit){form.city=hit;input.value=hit;setErr('city','');} else setErr('city','یکی از شهرهای فهرست را انتخاب کنید.');
+    paintOut();
+  });
+})();
+
+/* date picker */
+(function(){
+  const input=E.date, pop=$('#date-pop'), btn=$('#date-open');
+  const cal=createCalendar($('#date-cal'),{initial:form.date,selected:form.date,isDisabled:j=>j<=TODAY,onChange:({start})=>{
+    form.date=start; input.value=fmtJ(start); setErr('date',''); closePop(); input.focus(); paintOut();
+  }});
+  function openPop(){pop.hidden=false;btn.setAttribute('aria-expanded','true');setTimeout(()=>cal.focusDay(),0);}
+  function closePop(){pop.hidden=true;btn.setAttribute('aria-expanded','false');}
+  input.value=fmtJ(form.date);
+  btn.addEventListener('click',()=>pop.hidden?openPop():closePop());
+  document.addEventListener('mousedown',e=>{if(!pop.hidden&&!e.target.closest('#date-pop')&&!e.target.closest('.with-btn')) closePop();});
+  pop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closePop();btn.focus();}});
+  input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&pop.hidden){e.preventDefault();openPop();}});
+  input.addEventListener('input',()=>{
+    const pos=input.selectionStart;
+    input.value=toFa(toEn(input.value).replace(/[^\d\/\-.٫]/g,'').replace(/[\-.٫]/g,'/'));
+    try{input.setSelectionRange(pos,pos);}catch(_){}
+    const r=parseJalaliInput(input.value);
+    if(r.j&&!r.error){form.date=r.j;setErr('date','');const x=d2j(r.j);cal.setSelected(r.j);} else form.date=null;
+    paintOut();
+  });
+  input.addEventListener('blur',()=>{const r=parseJalaliInput(input.value);setErr('date',r.error||'');});
+})();
+
+/* submit */
+$('#order').addEventListener('submit',e=>{
+  e.preventDefault();
+  const checks=[
+    ['name',form.name.trim().length>=3?'':'نام را کامل وارد کنید.'],
+    ['mobile',mobileOk()?'':'شماره باید ۱۱ رقم و با ۰۹ شروع شود.'],
+    ['city',form.city?'':'یکی از شهرهای فهرست را انتخاب کنید.'],
+    ['amount',form.amount?'':'مبلغ را وارد کنید.'],
+    ['date',parseJalaliInput(E.date.value).error||'']
+  ];
+  checks.forEach(([k,m])=>setErr(k,m));
+  const bad=checks.find(([,m])=>m);
+  if(bad){E[bad[0]].focus();toast('فرم را بررسی کنید: '+bad[1],'bad');return;}
+  const b=$('#submit'); b.setAttribute('aria-busy','true'); b.innerHTML='<span class="spin" aria-hidden="true"></span> در حال ثبت…';
+  setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent='ثبت سفارش';toast('سفارش نمونه ثبت شد. خروجی در کادر پایین است.','ok');$('#out-state').textContent='ثبت‌شده';setTimeout(()=>{$('#out-state').textContent='زنده';},2500);},900);
+});
+paintAmountHint(); paintOut();
+
+/* ---------- component gallery ---------- */
+const SNIP={
+  buttons:'<Button variant="primary" size="lg" loading>ثبت سفارش</Button>',
+  badges:'<Badge tone="success">پرداخت‌شده</Badge>\n<AvatarGroup max={3} users={users} />',
+  fields:'<Switch label="بسته‌بندی هدیه" />\n<Checkbox label="قوانین را می‌پذیرم" />\n<RadioGroup name="ship" options={ship} />',
+  tabs:'<Tabs defaultValue="install">\n  <Tabs.List>…</Tabs.List>\n</Tabs>',
+  pager:'<Pagination page={5} pageCount={12} onPageChange={setPage} />',
+  overlay:'<Modal open={open} onOpenChange={setOpen}>…</Modal>\n<Drawer side="start">…</Drawer>',
+  feedback:'toast.success("ذخیره شد")\n<Tooltip content="راهنما"><Button/></Tooltip>',
+  skeleton:'<Skeleton className="h-4 w-40" />'
+};
+const gallery=$('#gallery');
+function addCard(key,title,body,wide){
+  const el=document.createElement('article'); el.className='card comp';
+  el.innerHTML=`<header><h3>${title}</h3><button class="copy" type="button" data-copy="${esc(SNIP[key])}">کپی کد</button></header>${body}`;
+  gallery.appendChild(el); return el;
+}
+addCard('buttons','Button',`<div class="stage">
+  <button class="btn" type="button">اصلی</button><button class="btn secondary" type="button">ثانویه</button><button class="btn ghost" type="button">شبحی</button><button class="btn danger" type="button">حذف</button>
+  <button class="btn sm" type="button">کوچک</button><button class="btn lg" type="button">بزرگ</button>
+  <button class="btn" type="button" id="load-btn">آزمایش بارگذاری</button><button class="btn" type="button" disabled>غیرفعال</button></div>`);
+addCard('badges','Badge و Avatar',`<div class="stage"><span class="badge">پیش‌نویس</span><span class="badge success"><i></i>پرداخت‌شده</span><span class="badge warning"><i></i>در انتظار</span><span class="badge danger"><i></i>لغو شد</span><span class="badge info"><i></i>ارسال شد</span></div>
+  <div class="avatars" aria-label="اعضای تیم"><span class="avatar" role="img" aria-label="سارا احمدی">سا</span><span class="avatar b" role="img" aria-label="علی رضایی">عر</span><span class="avatar c" role="img" aria-label="مریم کریمی">مک</span><span class="avatar d" role="img" aria-label="نیما صادقی">نص</span><span class="avatar m" aria-label="و ۳ نفر دیگر">+۳</span></div>`);
+addCard('fields','Checkbox، Radio و Switch',`<div class="stage" style="display:grid;gap:.75rem;justify-items:start">
+  <label class="check"><input type="checkbox" checked> قوانین و مقررات را می‌پذیرم</label>
+  <label class="check"><input type="checkbox"> خبرنامه را دریافت کنم</label>
+  <button class="switch" type="button" role="switch" aria-checked="true" id="sw2"><span class="track" aria-hidden="true"></span><span>اعلان پیامکی</span></button></div>`);
+const tabsCard=addCard('tabs','Tabs',`<div class="tabs" id="tabs">
+  <div role="tablist" aria-label="راهنمای نصب">
+    <button role="tab" id="tb1" aria-controls="tp1" aria-selected="true" tabindex="0">نصب</button>
+    <button role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1">استفاده</button>
+    <button role="tab" id="tb3" aria-controls="tp3" aria-selected="false" tabindex="-1">دسترس‌پذیری</button></div>
+  <div role="tabpanel" id="tp1" aria-labelledby="tb1" tabindex="0">پکیج را نصب کنید و استایل توکن‌ها را یک‌بار وارد کنید.</div>
+  <div role="tabpanel" id="tp2" aria-labelledby="tb2" tabindex="0" hidden>کامپوننت‌ها را import کنید؛ جهت صفحه از <span class="ltr">dir="rtl"</span> خوانده می‌شود.</div>
+  <div role="tabpanel" id="tp3" aria-labelledby="tb3" tabindex="0" hidden>با ← و → بین زبانه‌ها حرکت کنید؛ Home و End به اولین و آخرین زبانه می‌روند.</div></div>`);
+addCard('pager','Pagination',`<nav aria-label="صفحه‌بندی"><div class="pager" id="pager"></div></nav>`);
+addCard('overlay','Modal و Drawer',`<div class="stage"><button class="btn secondary" type="button" data-open="modal">باز کردن مودال</button><button class="btn secondary" type="button" data-open="drawer">باز کردن کشو</button></div>`);
+addCard('feedback','Toast و Tooltip',`<div class="stage"><button class="btn secondary" type="button" id="toast-ok">نمایش Toast</button>
+  <span class="tipwrap"><button class="btn ghost" type="button" aria-describedby="tip1">راهنما</button><span class="tip" role="tooltip" id="tip1">با فوکوس کیبورد هم نمایش داده می‌شود</span></span></div>`);
+addCard('skeleton','Skeleton',`<div class="stage"><div class="profile" id="prof"></div></div><button class="btn secondary sm" type="button" id="skel-toggle" style="align-self:flex-start">نمایش محتوا</button>`);
+
+/* wire gallery widgets */
+$('#load-btn').addEventListener('click',e=>{const b=e.currentTarget;const t=b.textContent;b.setAttribute('aria-busy','true');b.innerHTML='<span class="spin" aria-hidden="true"></span> صبر کنید';setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent=t;},1400);});
+$('#sw2').addEventListener('click',e=>{const s=e.currentTarget;s.setAttribute('aria-checked',String(s.getAttribute('aria-checked')!=='true'));});
+(function(){
+  const tabs=$$('#tabs [role="tab"]');
+  function sel(i,focus){tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on;});if(focus) tabs[i].focus();}
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>sel(i,false));
+    t.addEventListener('keydown',e=>{
+      /* RTL: the first tab is on the right, so ← advances */
+      const map={ArrowLeft:(i+1)%tabs.length,ArrowRight:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1};
+      if(e.key in map){e.preventDefault();sel(map[e.key],true);}
+    });
+  });
+})();
+(function(){
+  let page=5; const total=12, el=$('#pager');
+  const nums=()=>{const out=[1];const s=Math.max(2,page-1),e=Math.min(total-1,page+1);if(s>2)out.push('…');for(let i=s;i<=e;i++)out.push(i);if(e<total-1)out.push('…');out.push(total);return out;};
+  function draw(){
+    el.innerHTML=`<button type="button" data-p="${page-1}" aria-label="صفحه قبل" ${page===1?'disabled':''}><span class="prev-i">${CHEV}</span></button>`+
+      nums().map(n=>n==='…'?'<span class="dots" aria-hidden="true">…</span>':`<button type="button" data-p="${n}" ${n===page?'aria-current="page"':''} aria-label="صفحه ${toFa(n)}">${toFa(n)}</button>`).join('')+
+      `<button type="button" data-p="${page+1}" aria-label="صفحه بعد" ${page===total?'disabled':''}><span class="next-i">${CHEV}</span></button>`;
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;page=+b.dataset.p;draw();const c=$(`[data-p="${page}"][aria-current]`,el)||$('[data-p]:not([disabled])',el);if(c)c.focus();});
+  draw();
+})();
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.open).showModal()));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d) d.close();}));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){const d=c.closest('dialog');if(d) d.close();}});
+$('#toast-ok').addEventListener('click',()=>toast('تغییرات ذخیره شد','ok'));
+(function(){
+  const prof=$('#prof'), btn=$('#skel-toggle'); let loading=true;
+  function draw(){
+    prof.innerHTML=loading
+      ?'<div class="skel" style="inline-size:2.75rem;block-size:2.75rem;border-radius:50%" aria-hidden="true"></div><div class="lines" aria-busy="true"><div class="skel" style="block-size:1rem;inline-size:60%"></div><div class="skel" style="block-size:.875rem;inline-size:85%"></div></div>'
+      :'<span class="avatar" style="margin:0;inline-size:2.75rem;block-size:2.75rem" aria-hidden="true">سا</span><div class="lines" style="gap:0"><b>سارا احمدی</b><span class="hint">مدیر محصول · تهران</span></div>';
+    btn.textContent=loading?'نمایش محتوا':'نمایش اسکلت';
+  }
+  btn.addEventListener('click',()=>{loading=!loading;draw();}); draw();
+})();
+
+/* ---------- range calendar lab ---------- */
+(function(){
+  const facts=$('#facts');
+  const lab=createCalendar($('#range-cal'),{mode:'range',selected:TODAY+2,onChange:()=>paint()});
+  function paint(){
+    const {start,end}=lab.sel; const t=d2j(start||TODAY);
+    let range='یک روز انتخاب کنید، سپس روز پایانی را.', greg='—', hol='—';
+    if(start){
+      const e=end||start, n=e-start+1;
+      range=end?`${fmtLong(start)} تا ${fmtLong(end)} (${toFa(n)} روز)`:`${fmtLong(start)} (روز پایان را انتخاب کنید)`;
+      greg=`${iso(start)} → ${iso(e)}`;
+      const hs=[]; for(let j=start;j<=e&&j-start<400;j++){const h=holidayOf(j);if(h) hs.push(`${toFa(d2j(j).jd)} ${MONTHS[d2j(j).jm-1]}: ${h}`);}
+      hol=hs.length?hs.join(' · '):'بدون تعطیلیِ تزریق‌شده';
+    }
+    const leap=isLeap(t.jy);
+    facts.innerHTML=`<div class="fact"><dt>بازه انتخابی</dt><dd>${range}</dd></div>
+      <div class="fact"><dt>معادل میلادی (ISO)</dt><dd class="ltr">${greg}</dd></div>
+      <div class="fact"><dt>تعطیلات در بازه (نمونه تزریقی)</dt><dd>${hol}</dd></div>
+      <div class="fact"><dt>سال ${toFa(t.jy)}</dt><dd>${leap?'کبیسه است؛ اسفند ۳۰ روز دارد':'کبیسه نیست؛ اسفند ۲۹ روز دارد'} · ${toFa(leap?366:365)} روز</dd></div>`;
+  }
+  const ys=$('#years');
+  [1403,1404,1405,1408].forEach(y=>{
+    const b=document.createElement('button'); b.type='button'; b.className='btn secondary sm';
+    b.textContent=`${toFa(y)} ${isLeap(y)?'(کبیسه)':''}`.trim();
+    b.addEventListener('click',()=>{lab.view(y,12);lab.focusDay();});
+    ys.appendChild(b);
+  });
+  paint();
+})();
+
+/* ---------- text lab ---------- */
+(function(){
+  const inp=$('#t-in'), out=$('#t-out'), stat=$('#t-stat');
+  const SAMPLES=[['ي و ك عربی','علي كتاب يزد و كرمان'],['اعراب و کشیده','مُحَمَّد ـــ دَرس'],['ارقام مختلط','١٢٣ ۴۵۶ 789']];
+  const sb=$('#samples');
+  SAMPLES.forEach(([l,t])=>{const b=document.createElement('button');b.type='button';b.className='copy';b.textContent=l;b.addEventListener('click',()=>{inp.value=t;run();});sb.appendChild(b);});
+  function run(){
+    const src=inp.value, n=toFa(normalizeText(src).replace(/[0-9٠-٩]/g,d=>toFa(toEn(d))));
+    out.textContent=n;
+    let changed=0; const a=Array.from(src), b=Array.from(normalizeText(src));
+    changed=a.length-b.length; for(let i=0;i<Math.min(a.length,b.length);i++) if(a[i]!==b[i]) changed++;
+    stat.textContent=changed>0?`${toFa(changed)} نویسه تغییر کرد یا حذف شد. ارقام برای نمایش فارسی شدند؛ مقدار عددی هنگام پردازش انگلیسی است.`:'چیزی برای اصلاح نبود.';
+  }
+  inp.addEventListener('input',run); run();
+})();
+
+/* ---------- why Mahak ---------- */
+(function(){
+  const num='Number("۱۲۳۴۵")', numRes=String(Number('۱۲۳۴۵'));
+  const searchBad='"کرمان".includes("كرمان")', badRes=String('کرمان'.includes('كرمان'));
+  const searchGood=normSearch('کرمان').includes(normSearch('كرمان'));
+  const parsed=Number(toEn('۱۲۳۴۵'));
+  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  const rows=[
+    ['ورودی عددی',
+      `<span class="tag">✕ ارقام فارسی را نمی‌فهمد</span><code>${esc(num)} // ${esc(numRes)}</code>`,
+      `<span class="tag">✓ هر سه نوع رقم، خروجی number</span><code>parseNumber("۱۲۳۴۵") // ${parsed}</code>`],
+    ['جستجو در Select',
+      `<span class="tag">✕ «ک» فارسی با «ك» عربی یکی نیست</span><code>${esc(searchBad)} // ${badRes}</code>`,
+      `<span class="tag">✓ نرمال‌سازی پیش از مقایسه</span><code>match("کرمان", "كرمان") // ${searchGood}</code>`],
+    ['تقویم',
+      '<span class="tag">✕ فقط میلادی</span><span>برای ثبت تاریخ تولد یا تحویل، کاربر باید ماه‌های میلادی را حساب کند.</span>',
+      '<span class="tag">✓ شمسی با کبیسه و تعطیلات</span><span>ماه‌ها، اسفند ۲۹ یا ۳۰ روزه و تعطیلات تزریقی؛ خروجی ISO هم دارد.</span>'],
+    ['آیکون و فاصله',
+      `<span class="tag">✕ margin-right ثابت</span><span class="icon-demo"><span class="bad-icon">${arrow}</span>افزودن</span><span class="hint">فاصله بیرون آیکون افتاده، نه بین آیکون و متن.</span>`,
+      `<span class="tag">✓ margin-inline-end</span><span class="icon-demo"><span class="good-icon">${arrow}</span>افزودن</span><span class="hint">فاصله همیشه سمت درست است؛ لینت پروژه چنین خطاهایی را رد می‌کند.</span>`],
+    ['کیبورد و دسترس‌پذیری',
+      '<span class="tag">✕ جهت کلیدها همان LTR</span><span>در تقویم یا Tabs، فلش راست به آینده می‌رود و با چیدمان نمی‌خواند.</span>',
+      '<span class="tag">✓ فلش‌ها با جهت صفحه</span><span>فلش راست به قبل، چپ به بعد؛ هر کامپوننت تست axe دارد.</span>'],
+    ['تم تاریک',
+      '<span class="tag">✕ رنگ‌های ثابت یا تنظیم دستی</span><span>هر کامپوننت باید جداگانه برای تاریک بازنویسی شود.</span>',
+      '<span class="tag">✓ متغیرهای CSS</span><span>یک ویژگی <span class="ltr">data-theme</span>؛ کنتراست جفت‌رنگ‌ها تست می‌شود.</span>']
+  ];
+  $('#cmp').innerHTML=`<div class="cmp-head"><span></span><span>کتابخانه معمولی</span><span>ماهک</span></div>`+rows.map(([h,b,g])=>`<div class="cmp-row"><h3>${h}</h3><div class="cell bad">${b}</div><div class="cell good">${g}</div></div>`).join('');
+})();
+})();
+</script>
+</div>

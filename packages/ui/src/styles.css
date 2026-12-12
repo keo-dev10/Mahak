@@ -1,0 +1,71 @@
+/*
+ * Prebuilt stylesheet for @keo/ui: theme tokens (light/dark) + the utilities the components use.
+ * No global reset is shipped, so importing it never restyles your own elements.
+ *
+ * Using Tailwind CSS v4 yourself? Skip this file and instead add, to your own CSS:
+ *   @import 'tailwindcss';
+ *   @import '@keo/tokens/tailwind.css';
+ *   @source '../node_modules/@keo/ui/dist';
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@keo/tokens/tailwind.css';
+
+@source './';
+@source not './**/*.test.tsx';
+
+@theme {
+  --animate-fade-in: mahak-fade-in 120ms cubic-bezier(0, 0, 0.2, 1);
+  --animate-fade-out: mahak-fade-out 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-modal-in: mahak-modal-in 180ms cubic-bezier(0, 0, 0.2, 1);
+  --animate-modal-out: mahak-modal-out 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-drawer-in: mahak-drawer-in 240ms cubic-bezier(0, 0, 0.2, 1);
+  --animate-drawer-out: mahak-drawer-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-toast-in: mahak-toast-in 200ms cubic-bezier(0, 0, 0.2, 1);
+
+  @keyframes mahak-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mahak-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mahak-modal-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @keyframes mahak-modal-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  /* The slide offset comes from --mahak-drawer-from, which each side sets per direction (ltr/rtl). */
+  @keyframes mahak-drawer-in {
+    from {
+      translate: var(--mahak-drawer-from);
+    }
+  }
+
+  @keyframes mahak-drawer-out {
+    to {
+      translate: var(--mahak-drawer-from);
+    }
+  }
+
+  @keyframes mahak-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}

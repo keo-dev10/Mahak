@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected. For RTL or Persian-input bugs, say the text you typed.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A CodeSandbox / StackBlitz link or a short snippet.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: "@keo/ui version"
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS, React version, framework
+  - type: dropdown
+    id: dir
+    attributes:
+      label: Direction
+      options: [RTL, LTR, Both]

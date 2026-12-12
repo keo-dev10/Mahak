@@ -1,0 +1,32 @@
+تقویم جلالی مستقل. `DatePicker` از همین استفاده می‌کند؛ اگر نیاز به تقویم همیشه‌باز دارید (رزرو، برنامه‌ریزی) مستقیم از `Calendar` استفاده کنید.
+
+<Demo name="calendar/single" />
+
+با `mode="range"` یک بازه انتخاب می‌شود:
+
+```tsx
+<Calendar mode="range" holidays={fixedIranHolidays} onValueChange={({ from, to }) => …} />
+```
+
+## ویژگی‌ها
+
+<PropsTable name="calendar" />
+
+<Callout tone="warning">
+تعطیلات مذهبی قمری‌اند و هر سال جابه‌جا می‌شوند. `fixedIranHolidays` فقط تعطیلات ثابت جلالی را دارد؛ بقیه را خودتان به `holidays` بدهید.
+</Callout>
+
+## دسترس‌پذیری
+
+<KeyboardTable rows={[
+  { keys: 'ArrowLeft / ArrowRight', action: 'روز بعد / قبل (در RTL)' },
+  { keys: 'ArrowUp / ArrowDown', action: 'هفته‌ی قبل / بعد' },
+  { keys: 'Home / End', action: 'اولین / آخرین روز هفته' },
+  { keys: 'PageUp / PageDown', action: 'ماه قبل / بعد' },
+  { keys: 'Shift + PageUp / PageDown', action: 'سال قبل / بعد' },
+  { keys: 'Enter / Space', action: 'انتخاب روز' },
+]} />
+
+- شبکه نقش `grid` دارد و فقط یک روز در ترتیب Tab است (roving tabindex).
+- نام هر روز کامل است («شنبه ۱۰ آذر ۱۴۰۵») و تعطیلی در نام اعلام می‌شود.
+- روزهای غیرقابل انتخاب غیرفعال‌اند.

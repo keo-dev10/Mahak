@@ -1,0 +1,33 @@
+`Checkbox`، `RadioGroup` و `Switch` عمداً روی `<input>` بومی ساخته شده‌اند، نه روی `div` با نقش ARIA. نتیجه: ارسال با فرم بومی، `FormData`، ‏`required` مرورگر و رفتار صفحه‌کلید بدون هیچ کد اضافه کار می‌کند.
+
+## Checkbox
+
+برچسب کلیک‌پذیر است. حالت میانی (`indeterminate`) روی خود `input` تنظیم می‌شود، پس صفحه‌خوان «تیک‌خورده نیمه» را می‌شنود.
+
+<Demo name="choice/checkbox" />
+
+## RadioGroup
+
+<Demo name="choice/radio" />
+
+## Switch
+
+<Demo name="choice/switch" />
+
+## ویژگی‌ها
+
+<PropsTable name="checkbox" />
+
+بقیه‌ی ویژگی‌های `<input>` (`name`، `value`، `onChange`، `disabled`…) هم پذیرفته می‌شوند و `ref` به خود `input` می‌رسد.
+
+## دسترس‌پذیری
+
+<KeyboardTable rows={[
+  { keys: 'Space', action: 'تغییر Checkbox یا Switch' },
+  { keys: 'ArrowDown / ArrowUp', action: 'جابه‌جایی و انتخاب گزینه‌ی بعدی / قبلی در RadioGroup' },
+  { keys: 'Tab', action: 'ورود به گروه رادیویی روی گزینه‌ی انتخاب‌شده' },
+]} />
+
+- Switch نقش `switch` دارد، نه `checkbox`.
+- `RadioGroup` نقش `radiogroup` دارد و `aria-label` یا `aria-labelledby` می‌خواهد؛ `required` و `invalid` روی گروه اعلام می‌شوند.
+- معنا هیچ‌گاه فقط با رنگ نیست: خطا با `aria-invalid` و یک پیام متنی همراه شود (در [فرم](/docs/components/form) خودکار است).

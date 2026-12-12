@@ -1,0 +1,36 @@
+## پایه
+
+هر فیلد برچسب دارد. `Label` را با `htmlFor` به `id` وصل کنید؛ جایگزین کردن آن با `placeholder` دسترس‌پذیر نیست.
+
+<Demo name="input/basic" />
+
+## امتحان کنید
+
+<InputPlayground />
+
+## حالت نامعتبر
+
+`invalid` فقط `aria-invalid` و ظاهر خطا را می‌گذارد. متن خطا را خودتان نمایش دهید و با `aria-describedby` وصل کنید. (در [فرم](/docs/components/form) این کار خودکار است.)
+
+<Demo name="input/invalid" />
+
+## المان‌های ابتدا و انتها
+
+`startElement` در RTL سمت راست و `endElement` سمت چپ است. این المان‌ها تزئینی‌اند و فوکوس نمی‌گیرند؛ برای دکمه‌ی داخل فیلد (مثل نمایش رمز) از ترکیب خودتان استفاده کنید.
+
+<Demo name="input/elements" />
+
+## ویژگی‌ها
+
+<PropsTable name="input" />
+
+بقیه‌ی ویژگی‌های `<input>` (`value`، `onChange`، `inputMode`، `autoComplete`…) مستقیم پذیرفته می‌شوند. `size` بومی HTML جایش را به `size` ماهک داده است.
+
+## دسترس‌پذیری
+
+<Callout tone="a11y">
+برای فیلدهای ورودی لاتین یا عددی (موبایل، ایمیل، کد) `dir="ltr"` بگذارید و از `inputMode` مناسب استفاده کنید تا کیبورد موبایل درست باز شود. `autoComplete` را نگذاشتن یکی از رایج‌ترین دلایل ناامیدی کاربر است.
+</Callout>
+
+- برچسب قابل‌دیدن: `Label` + `htmlFor`، یا حداقل `aria-label`.
+- خطا: `invalid` + یک عنصر `role="alert"` که با `aria-describedby` وصل شده.

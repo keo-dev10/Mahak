@@ -1,0 +1,77 @@
+## نصب
+
+```bash
+pnpm add @keo/ui react react-dom
+```
+
+React ‏۱۸ یا ۱۹ لازم است. اگر فقط ابزارها را می‌خواهید (ارقام، تاریخ جلالی)، `@keo/utils` را جداگانه نصب کنید.
+
+## استایل‌ها
+
+دو راه دارید.
+
+### ۱. پروژه‌ی Tailwind v4
+
+اگر خودتان Tailwind v4 دارید، به فایل CSS اصلی‌تان اضافه کنید:
+
+```css
+@import 'tailwindcss';
+@import '@keo/tokens/tailwind.css';
+@source '../node_modules/@keo/ui/dist';
+```
+
+خط آخر لازم است تا Tailwind کلاس‌هایی را که کامپوننت‌ها استفاده می‌کنند ببیند. مسیر نسبت به فایل CSS شماست.
+
+### ۲. بدون Tailwind
+
+یک‌بار استایل آماده را وارد کنید. هیچ reset سراسری‌ای در آن نیست، پس ظاهر عناصر خودتان عوض نمی‌شود:
+
+```ts
+import '@keo/ui/styles.css';
+```
+
+## جهت و زبان
+
+روی `html` مقدار `dir="rtl"` و `lang="fa"` را بگذارید. رفتار کلیدهای جهت‌دار و جهت پنجره‌های شناور هم از همین‌جا می‌آید، اما برای زیرمجموعه‌ی چپ‌به‌راست از `MahakProvider` استفاده کنید:
+
+```tsx
+import { MahakProvider } from '@keo/ui';
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fa" dir="rtl">
+      <body>
+        <MahakProvider>{children}</MahakProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+## تم تیره
+
+با `data-theme="dark"` روی `html` فعال می‌شود. همین سایت نمونه‌ی کامل است: یک اسکریپت کوچک پیش از اولین رنگ‌آمیزی تم را می‌گذارد تا پرش سفید دیده نشود.
+
+## Next.js
+
+کامپوننت‌ها با `"use client"` منتشر می‌شوند، پس مستقیم در فایل‌های سرور import می‌شوند. توجه کنید که تابع‌هایی مثل `cn` یا `buttonVariants` را فقط در کامپوننت‌های کلاینت صدا بزنید.
+
+<Callout tone="note">
+`ToastProvider` را یک‌بار بالای برنامه بگذارید تا `useToast` همه‌جا کار کند.
+</Callout>
+
+## اولین کامپوننت
+
+```tsx
+import { Button, Input, Label } from '@keo/ui';
+
+export function Example() {
+  return (
+    <form className="flex flex-col gap-2">
+      <Label htmlFor="name">نام</Label>
+      <Input id="name" autoComplete="name" />
+      <Button type="submit">ثبت</Button>
+    </form>
+  );
+}
+```

@@ -1,0 +1,27 @@
+`Tabs` روی Radix Tabs ساخته شده و جهت را از `MahakProvider` می‌گیرد: در RTL کلید `ArrowRight` به تب قبلی و `ArrowLeft` به تب بعدی می‌رود.
+
+<Demo name="tabs/tabs" />
+
+```tsx
+<Tabs defaultValue="details">
+  <TabsList aria-label="جزئیات محصول">
+    <TabsTrigger value="details">مشخصات</TabsTrigger>
+  </TabsList>
+  <TabsContent value="details">…</TabsContent>
+</Tabs>
+```
+
+## ویژگی‌ها
+
+همه‌ی ویژگی‌های [Radix Tabs](https://www.radix-ui.com/primitives/docs/components/tabs) پذیرفته می‌شود: `value`، `defaultValue`، `onValueChange`، `orientation`، `activationMode`. تنها افزوده‌ی ماهک این است که `dir` پیش‌فرض از `MahakProvider` می‌آید.
+
+## دسترس‌پذیری
+
+<KeyboardTable rows={[
+  { keys: 'ArrowLeft / ArrowRight', action: 'تب بعدی / قبلی (در RTL)' },
+  { keys: 'Home / End', action: 'اولین / آخرین تب' },
+  { keys: 'Tab', action: 'رفتن از فهرست تب‌ها به محتوای تب فعال' },
+]} />
+
+- `TabsList` را با `aria-label` نام‌گذاری کنید.
+- تب‌ها `role="tab"` و پنل‌ها `role="tabpanel"` دارند و به هم وصل‌اند.

@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import '@keo/tokens/tailwind.css';
+
+/* Tailwind must see the classes the components use (they are prebuilt JS in node_modules). */
+@source '../../node_modules/@keo/ui/dist';
+
+@theme {
+  --font-sans: var(--font-vazirmatn), var(--mahak-font-sans);
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  background: var(--mahak-background);
+  color: var(--mahak-foreground);
+  font-family: var(--font-sans);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--mahak-background);
+}
+
+/* Shiki emits both themes as CSS variables; pick one by the page theme. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+:root[data-theme='dark'] .shiki,
+:root[data-theme='dark'] .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Code is always left-to-right, even on an RTL page. */
+.code-ltr {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

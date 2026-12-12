@@ -1,0 +1,50 @@
+{
+  "name": "@keo/utils",
+  "version": "0.0.0",
+  "description": "Persian utilities for Mahak: Jalali (Shamsi) dates, Persian/Arabic digit handling, Rial/Toman formatting, and Persian text normalization for search. Zero dependencies.",
+  "keywords": ["persian", "farsi", "jalali", "shamsi", "solar-hijri", "digits", "normalize", "rtl"],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keo/mahak.git",
+    "directory": "packages/utils"
+  },
+  "homepage": "https://github.com/Keo/mahak#readme",
+  "bugs": "https://github.com/Keo/mahak/issues",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

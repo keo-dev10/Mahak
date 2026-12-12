@@ -1,0 +1,35 @@
+`Modal`، `Drawer` و `Tooltip` روی Radix ساخته شده‌اند: فوکوس محبوس می‌شود، بعد از بستن به عنصر بازکننده برمی‌گردد و بقیه‌ی صفحه برای صفحه‌خوان غیرفعال می‌شود.
+
+## Modal
+
+`title` الزامی است، چون نام دسترس‌پذیر پنجره است. اولین فرزند `footer` در ابتدای خط (راست در RTL) می‌نشیند، یعنی اقدام اصلی.
+
+<Demo name="overlays/modal" />
+
+## Drawer
+
+`start` و `end` جهت خواندن را دنبال می‌کنند، نه چپ و راست: `start` در RTL از راست می‌آید و در LTR از چپ.
+
+<Demo name="overlays/drawer" />
+
+## Tooltip
+
+فقط برای اطلاعات تکمیلی؛ چیزی که برای انجام کار لازم است نباید فقط داخل Tooltip باشد، چون روی صفحه‌ی لمسی دیده نمی‌شود.
+
+<Demo name="overlays/tooltip" />
+
+## ویژگی‌ها
+
+<PropsTable name="modal" />
+
+## دسترس‌پذیری
+
+<KeyboardTable rows={[
+  { keys: 'Tab / Shift + Tab', action: 'چرخش فوکوس داخل پنجره (از پنجره بیرون نمی‌رود)' },
+  { keys: 'Escape', action: 'بستن پنجره؛ اگر فهرست Combobox یا تقویم داخل آن باز باشد، فقط همان بسته می‌شود' },
+  { keys: 'Tab (روی عنصر Tooltip)', action: 'باز شدن راهنما با فوکوس؛ Escape آن را می‌بندد' },
+]} />
+
+- `Modal` و `Drawer` نقش `dialog` دارند و نامشان از `title` می‌آید.
+- Tooltip با `aria-describedby` به عنصر وصل می‌شود.
+- حرکت‌ها با `prefers-reduced-motion` خاموش می‌شوند.
