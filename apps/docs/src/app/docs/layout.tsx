@@ -12,7 +12,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
         <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-8 lg:block">
           <SidebarNav />
         </aside>
-        <main id="main" className="min-w-0 break-words py-8">
+        <main id="main" className="min-w-0 overflow-x-clip break-words py-8">
           {children}
         </main>
         <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-8 xl:block">

@@ -79,3 +79,49 @@ body {
     animation: none;
   }
 }
+
+/*
+ * Docs navigation reveals. Content slides sideways from the right (the navigation side) and is clipped by <main>
+ * (overflow-x: clip), so it appears to come out from behind the page edge, on entering the docs and on every page change.
+ * The sidebar items stagger in from the same edge when the docs open.
+ */
+@keyframes reveal-x {
+  from {
+    opacity: 0;
+    transform: translateX(var(--reveal-x));
+  }
+}
+.page-reveal {
+  --reveal-x: 3rem;
+}
+.page-reveal #doc-content > * {
+  animation: reveal-x 650ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both;
+}
+.page-reveal #doc-content > :nth-child(1) { animation-delay: 0ms; }
+.page-reveal #doc-content > :nth-child(2) { animation-delay: 55ms; }
+.page-reveal #doc-content > :nth-child(3) { animation-delay: 110ms; }
+.page-reveal #doc-content > :nth-child(4) { animation-delay: 165ms; }
+.page-reveal #doc-content > :nth-child(5) { animation-delay: 220ms; }
+.page-reveal #doc-content > :nth-child(6) { animation-delay: 275ms; }
+.page-reveal #doc-content > :nth-child(7) { animation-delay: 330ms; }
+.page-reveal #doc-content > :nth-child(8) { animation-delay: 385ms; }
+.page-reveal #doc-content > :nth-child(9) { animation-delay: 440ms; }
+.page-reveal #doc-content > :nth-child(10) { animation-delay: 495ms; }
+.page-reveal #doc-content > :nth-child(11) { animation-delay: 550ms; }
+.page-reveal #doc-content > :nth-child(12) { animation-delay: 605ms; }
+.page-reveal #doc-content > :nth-child(13) { animation-delay: 660ms; }
+.page-reveal #doc-content > :nth-child(14) { animation-delay: 715ms; }
+.nav-reveal {
+  --reveal-x: 2.5rem;
+}
+.nav-reveal h2,
+.nav-reveal li {
+  animation: reveal-x 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 35ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-reveal #doc-content > *,
+  .nav-reveal h2,
+  .nav-reveal li {
+    animation: none;
+  }
+}

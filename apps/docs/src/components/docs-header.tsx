@@ -46,7 +46,9 @@ export function DocsHeader() {
         </Drawer>
 
         <Link href="/" className="text-lg font-bold">
-          ماهک
+          <span className="mask-line">
+            <span>ماهک</span>
+          </span>
         </Link>
 
         <div className="ms-auto flex min-w-0 items-center gap-1 sm:gap-2">
