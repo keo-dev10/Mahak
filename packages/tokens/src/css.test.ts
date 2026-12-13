@@ -54,6 +54,13 @@ describe('buildTailwindCss', () => {
     expect(css).toContain('--color-surface-raised: var(--mahak-surface-raised);');
   });
 
+  it('ships the component animations, so Tailwind users get them without @keo/ui/styles.css', () => {
+    for (const name of ['modal-in', 'drawer-in', 'toast-in', 'popover-in', 'slide-in']) {
+      expect(css).toContain(`--animate-${name}:`);
+      expect(css).toContain(`@keyframes mahak-${name}`);
+    }
+  });
+
   it('exposes raw palettes as literal values', () => {
     expect(css).toContain('--color-brand-700: #1a6a62;');
   });

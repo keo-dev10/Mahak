@@ -1,6 +1,6 @@
 # @keo/tokens
 
-Design tokens for [Mahak](https://github.com/Keo-dev10/Mahak): colors, typography
+Design tokens for [Mahak](https://github.com/keo-dev10/Mahak): colors, typography
 (Vazirmatn-ready, Persian line heights), spacing, radius, shadows and motion — with light and dark themes
 driven by CSS variables.
 

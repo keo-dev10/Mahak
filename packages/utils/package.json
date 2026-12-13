@@ -8,11 +8,11 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keo-dev10/Mahak.git",
+    "url": "git+https://github.com/keo-dev10/Mahak.git",
     "directory": "packages/utils"
   },
-  "homepage": "https://github.com/Keo-dev10/Mahak#readme",
-  "bugs": "https://github.com/Keo-dev10/Mahak/issues",
+  "homepage": "https://github.com/keo-dev10/Mahak#readme",
+  "bugs": "https://github.com/keo-dev10/Mahak/issues",
   "publishConfig": {
     "access": "public",
     "provenance": true

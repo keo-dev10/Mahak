@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 
 import './globals.css';
 import { MotionProvider } from '@/components/motion';
-import { THEME_SCRIPT } from '@/components/theme';
 
 const vazirmatn = Vazirmatn({
   subsets: ['arabic', 'latin'],
@@ -28,18 +27,16 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
+// The site is dark only: the browser UI (address bar, scrollbars, form controls) follows it too.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0e1215' },
-  ],
+  themeColor: '#0e1215',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable} suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme="dark" className={vazirmatn.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <noscript>
           <style>{'[style*="opacity: 0"]{opacity:1!important;transform:none!important}'}</style>
         </noscript>

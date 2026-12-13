@@ -15,7 +15,7 @@ import {
   toPersianDigits,
   type JalaliDate,
 } from '@keo/utils';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 
 import { cn, FOCUS_RING, MIRROR_IN_RTL, TRANSITION } from '../cn';
 import { useDirection, type Direction } from '../provider';
@@ -176,6 +176,24 @@ export function Calendar(props: CalendarProps) {
   const [yearPage, setYearPage] = useState(() => yearPageFor(viewMonth.year));
   const [hover, setHover] = useState<JalaliDate | null>(null);
   const gridRef = useRef<HTMLTableElement>(null);
+
+  // Remembers what was shown last render so a month change can slide in from the side it moved to.
+  const ordinal = viewMonth.year * 12 + viewMonth.month;
+  const motion = useRef<{ ordinal: number; view: View; page: number; from: string | null }>({
+    ordinal,
+    view,
+    page: yearPage,
+    from: null,
+  });
+  const shown = motion.current;
+  if (shown.ordinal !== ordinal || shown.view !== view || shown.page !== yearPage) {
+    // Moving forward comes in from the inline-end side (left in RTL), backward from the inline-start side.
+    shown.from = view === 'days' && shown.view === 'days' ? `${(ordinal > shown.ordinal) === rtl ? '-' : ''}1.5rem 0` : '0 0.5rem';
+    shown.ordinal = ordinal;
+    shown.view = view;
+    shown.page = yearPage;
+  }
+  const panelKey = view === 'days' ? `d${viewMonth.year}-${viewMonth.month}` : view === 'months' ? `m${viewMonth.year}` : `y${yearPage}`;
   const pendingFocus = useRef(autoFocus);
 
   const setViewMonth = (next: MonthView): void => {
@@ -470,72 +488,78 @@ export function Calendar(props: CalendarProps) {
         </button>
       </div>
 
-      {view === 'days' && (
-        <table
-          ref={gridRef}
-          role="grid"
-          aria-labelledby={titleId}
-          onKeyDown={handleGridKeyDown}
-          className="w-full table-fixed border-collapse"
-        >
-          <thead>
-            <tr>
-              {WEEKDAY_SHORT.map((short, index) => (
-                <th
-                  key={short}
-                  scope="col"
-                  aria-label={JALALI_WEEKDAYS[index]}
-                  className={cn(
-                    'h-10 p-0 pb-1 text-center text-sm font-semibold text-muted-foreground',
-                    weekendDays.includes(index) && 'text-danger',
-                  )}
-                >
-                  {short}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((week, index) => (
-              <tr key={index}>
-                {week.map((date, column) => (date === null ? <td key={`b${column}`} /> : renderDay(date)))}
+      <div
+        key={panelKey}
+        className={cn(shown.from !== null && 'animate-slide-in motion-reduce:animate-none', view === 'days' && 'min-h-[17.5rem]')}
+        style={shown.from === null ? undefined : ({ '--mahak-slide-from': shown.from } as CSSProperties)}
+      >
+        {view === 'days' && (
+          <table
+            ref={gridRef}
+            role="grid"
+            aria-labelledby={titleId}
+            onKeyDown={handleGridKeyDown}
+            className="w-full table-fixed border-collapse"
+          >
+            <thead>
+              <tr>
+                {WEEKDAY_SHORT.map((short, index) => (
+                  <th
+                    key={short}
+                    scope="col"
+                    aria-label={JALALI_WEEKDAYS[index]}
+                    className={cn(
+                      'h-10 p-0 pb-1 text-center text-sm font-semibold text-muted-foreground',
+                      weekendDays.includes(index) && 'text-danger',
+                    )}
+                  >
+                    {short}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+            </thead>
+            <tbody>
+              {weeks.map((week, index) => (
+                <tr key={index}>
+                  {week.map((date, column) => (date === null ? <td key={`b${column}`} /> : renderDay(date)))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
 
-      {view === 'months' && (
-        <div className="grid grid-cols-3 gap-1">
-          {JALALI_MONTHS.map((name, index) =>
-            pickerButton(
-              name,
-              name,
-              viewMonth.month === index + 1,
-              monthDisabled(viewMonth.year, index + 1),
-              () => {
-                const next = { year: viewMonth.year, month: index + 1 };
-                setViewMonth(next);
-                setFocused({ ...next, day: Math.min(focused.day, jalaliMonthLength(next.year, next.month)) });
-                setView('days');
-              },
-            ),
-          )}
-        </div>
-      )}
-
-      {view === 'years' && (
-        <div className="grid grid-cols-3 gap-1">
-          {Array.from({ length: YEARS_PER_PAGE }, (_, index) => yearPage + index)
-            .filter((year) => year <= JALALI_MAX_YEAR)
-            .map((year) =>
-              pickerButton(String(year), toPersianDigits(year), viewMonth.year === year, yearDisabled(year), () => {
-                setViewMonth({ ...viewMonth, year });
-                setView('months');
-              }),
+        {view === 'months' && (
+          <div className="grid grid-cols-3 gap-1">
+            {JALALI_MONTHS.map((name, index) =>
+              pickerButton(
+                name,
+                name,
+                viewMonth.month === index + 1,
+                monthDisabled(viewMonth.year, index + 1),
+                () => {
+                  const next = { year: viewMonth.year, month: index + 1 };
+                  setViewMonth(next);
+                  setFocused({ ...next, day: Math.min(focused.day, jalaliMonthLength(next.year, next.month)) });
+                  setView('days');
+                },
+              ),
             )}
-        </div>
-      )}
+          </div>
+        )}
+
+        {view === 'years' && (
+          <div className="grid grid-cols-3 gap-1">
+            {Array.from({ length: YEARS_PER_PAGE }, (_, index) => yearPage + index)
+              .filter((year) => year <= JALALI_MAX_YEAR)
+              .map((year) =>
+                pickerButton(String(year), toPersianDigits(year), viewMonth.year === year, yearDisabled(year), () => {
+                  setViewMonth({ ...viewMonth, year });
+                  setView('months');
+                }),
+              )}
+          </div>
+        )}
+      </div>
 
       {showTodayButton && (
         <div className="mt-2 flex justify-start border-t border-border pt-2">

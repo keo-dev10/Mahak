@@ -72,6 +72,88 @@ export function buildTokensCss(): string {
 }
 
 /**
+ * Enter/exit animations used by the components (`animate-modal-in`, `animate-slide-in`, …).
+ * They live here, not in @keo/ui, so they also work when you use Tailwind with this file
+ * instead of the prebuilt @keo/ui stylesheet. Each is switched off by `motion-reduce:animate-none`.
+ */
+const ANIMATIONS = `@theme {
+  --animate-fade-in: mahak-fade-in 160ms cubic-bezier(0, 0, 0.2, 1);
+  --animate-fade-out: mahak-fade-out 140ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-modal-in: mahak-modal-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-modal-out: mahak-modal-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-drawer-in: mahak-drawer-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-drawer-out: mahak-drawer-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  --animate-toast-in: mahak-toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-popover-in: mahak-popover-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-in: mahak-slide-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes mahak-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mahak-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mahak-modal-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+      translate: 0 0.75rem;
+    }
+  }
+
+  @keyframes mahak-modal-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 0.25rem;
+    }
+  }
+
+  /* The slide offset comes from --mahak-drawer-from, which each side sets per direction (ltr/rtl). */
+  @keyframes mahak-drawer-in {
+    from {
+      translate: var(--mahak-drawer-from);
+    }
+  }
+
+  @keyframes mahak-drawer-out {
+    to {
+      translate: var(--mahak-drawer-from);
+    }
+  }
+
+  @keyframes mahak-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+      scale: 0.97;
+    }
+  }
+
+  @keyframes mahak-popover-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.375rem;
+      scale: 0.98;
+    }
+  }
+
+  /* --mahak-slide-from is set on the element (e.g. the calendar sets it per month direction). */
+  @keyframes mahak-slide-in {
+    from {
+      opacity: 0;
+      translate: var(--mahak-slide-from, 0 0.5rem);
+    }
+  }
+}`;
+
+/**
  * Tailwind CSS v4 theme. Semantic colors point at the CSS variables above (`inline`),
  * so utilities like `bg-primary` follow the active theme without `dark:` variants.
  */
@@ -112,5 +194,6 @@ export function buildTailwindCss(): string {
     "@import './tokens.css';",
     "@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));",
     block('@theme inline', entries),
+    ANIMATIONS,
   ].join('\n\n') + '\n';
 }

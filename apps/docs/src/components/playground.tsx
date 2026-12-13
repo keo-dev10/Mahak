@@ -34,7 +34,12 @@ export function Playground({ controls, render, code }: PlaygroundProps) {
     <div className="my-6 overflow-hidden rounded-lg border border-border">
       <div className="flex min-h-32 items-center justify-center bg-background p-6">{render(values)}</div>
       <fieldset className="grid gap-4 border-t border-border bg-surface-raised p-4 sm:grid-cols-2">
-        <legend className="px-4 text-sm font-semibold">تنظیمات</legend>
+        {/* A <legend> is drawn on top of the fieldset border by browsers, so it stays for screen readers
+            and the visible title is a normal element inside the padding. */}
+        <legend className="sr-only">تنظیمات</legend>
+        <p aria-hidden="true" className="m-0 text-sm font-semibold text-muted-foreground sm:col-span-2">
+          تنظیمات
+        </p>
         {controls.map((control) => {
           const id = `${groupId}-${control.name}`;
           if (control.kind === 'boolean') {

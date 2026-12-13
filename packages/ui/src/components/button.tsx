@@ -2,7 +2,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
-import { cn, FOCUS_RING, TRANSITION } from '../cn';
+import { cn, FOCUS_RING } from '../cn';
 import { Spinner } from './spinner';
 
 export const buttonVariants = cva(
@@ -11,7 +11,9 @@ export const buttonVariants = cva(
     'rounded-md border border-transparent font-semibold [font-family:inherit]',
     'disabled:pointer-events-none disabled:opacity-50 aria-busy:cursor-progress',
     '[&>svg]:size-4 [&>svg]:shrink-0',
-    TRANSITION,
+    // Colors ease on hover; the small press (scale) gives the click a physical feel.
+    'transition-[color,background-color,border-color,scale] duration-[var(--mahak-duration-fast)] ease-standard',
+    'enabled:active:scale-[0.97] motion-reduce:enabled:active:scale-100',
     FOCUS_RING,
   ],
   {

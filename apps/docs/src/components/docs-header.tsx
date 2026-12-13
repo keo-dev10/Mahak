@@ -6,10 +6,9 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
 import { SidebarNav } from './sidebar';
-import { ThemeToggle } from './theme';
 import { ALL_PAGES, sectionOf } from '@/lib/nav';
 
-/** Header with the logo, search (Ctrl/⌘ + K), theme toggle and, on small screens, the page list in a drawer. */
+/** Header with the logo, search (Ctrl/⌘ + K) and, on small screens, the page list in a drawer. */
 export function DocsHeader() {
   const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -57,7 +56,6 @@ export function DocsHeader() {
               Ctrl K
             </kbd>
           </Button>
-          <ThemeToggle />
         </div>
       </div>
 

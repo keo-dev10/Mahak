@@ -1,6 +1,7 @@
 import { Badge, Button } from '@keo/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 
 import { CodeBlock } from '@/components/code-block';
 import { Demo } from '@/components/demo';
@@ -39,21 +40,31 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <main id="main">
-        {/* Hero: plain server HTML, no animation on the LCP element. */}
+        {/* Hero: plain server HTML. The headline is revealed with a CSS mask; the rest fades up (see globals.css). */}
         <section className="border-b border-border bg-gradient-to-b from-accent/40 to-background">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-24">
             <div className="flex flex-col items-start gap-6">
               <Badge tone="brand" dot>
                 متن‌باز · MIT
               </Badge>
+              {/* Each line rises from under its own mask (CSS only, so the text is in the server HTML and nothing waits for JavaScript). */}
               <h1 className="text-4xl font-bold leading-[1.4] sm:text-5xl">
-                کامپوننت‌های React که <span className="text-primary">فارسی</span> را جدی می‌گیرند
+                <span className="mask-line">
+                  <span style={{ '--mask-delay': '120ms' } as CSSProperties}>کامپوننت‌های React که</span>
+                </span>
+                <span className="mask-line">
+                  <span style={{ '--mask-delay': '260ms' } as CSSProperties}>
+                    <span className="text-primary">فارسی</span> را جدی می‌گیرند
+                  </span>
+                </span>
               </h1>
-              <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-                ماهک از ابتدا برای راست‌به‌چپ ساخته شده: ارقام فارسی، تقویم جلالی، مبلغ به حروف و فرم‌هایی که خطا را به زبان کاربر
-                می‌گویند. بدون هک و بدون تنظیمات اضافه.
+              <p className="mask-line max-w-xl text-lg leading-8 text-muted-foreground">
+                <span style={{ '--mask-delay': '520ms' } as CSSProperties}>
+                  ماهک از ابتدا برای راست‌به‌چپ ساخته شده: ارقام فارسی، تقویم جلالی، مبلغ به حروف و فرم‌هایی که خطا را به زبان کاربر
+                  می‌گویند. بدون هک و بدون تنظیمات اضافه.
+                </span>
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="hero-fade flex flex-wrap gap-3" style={{ '--mask-delay': '660ms' } as CSSProperties}>
                 <Button asChild size="lg">
                   <Link href="/docs/getting-started/introduction">شروع کنید</Link>
                 </Button>
@@ -64,7 +75,7 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-            <div dir="ltr" className="min-w-0">
+            <div dir="ltr" className="hero-fade min-w-0" style={{ '--mask-delay': '800ms' } as CSSProperties}>
               <CodeBlock code={INSTALL} lang="bash" title="install" />
             </div>
           </div>

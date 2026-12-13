@@ -10,6 +10,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-padding-top: 5rem;
   background: var(--mahak-background);
   color: var(--mahak-foreground);
@@ -21,15 +22,11 @@ body {
   background: var(--mahak-background);
 }
 
-/* Shiki emits both themes as CSS variables; pick one by the page theme. */
+/* The site is dark only; Shiki is rendered with its dark theme. */
 .shiki,
 .shiki span {
-  color: var(--shiki-light);
-  background-color: transparent;
-}
-:root[data-theme='dark'] .shiki,
-:root[data-theme='dark'] .shiki span {
   color: var(--shiki-dark);
+  background-color: transparent;
 }
 
 /* Code is always left-to-right, even on an RTL page. */
@@ -42,5 +39,43 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/*
+ * Text rising from under a mask. The wrapper clips, the inner span starts fully below the clip edge and slides up.
+ * A little vertical padding (cancelled by negative margin) keeps Persian ascenders and descenders from being cut.
+ */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+.mask-line > span {
+  display: block;
+  animation: mask-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--mask-delay, 0ms) both;
+}
+@keyframes mask-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+/* Secondary hero content fades up after the headline. */
+.hero-fade {
+  animation: hero-fade 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--mask-delay, 0ms) both;
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-line > span,
+  .hero-fade {
+    animation: none;
   }
 }

@@ -28,7 +28,7 @@ pnpm --filter @keo/docs build
    the build runs from the repo root with Turborepo, which builds `@keo/tokens`, `@keo/utils` and `@keo/ui` first.
 3. Environment variable `NEXT_PUBLIC_SITE_URL` = your final URL (used for the sitemap, canonical and social images).
 4. Commit `pnpm-lock.yaml` (run `pnpm install` once locally) so Vercel installs the exact versions.
-5. Replace `Keo` (see `src/components/site-header.tsx`) or run the repo's `pnpm rename` script.
+5. Replace `keo-dev10` (see `src/components/site-header.tsx`) or run the repo's `pnpm rename` script.
 
 ## Performance notes (Lighthouse)
 

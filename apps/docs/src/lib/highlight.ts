@@ -3,15 +3,15 @@ function escapeHtml(text: string): string {
 }
 
 /**
- * Server-side syntax highlighting with Shiki (both themes are emitted as CSS variables, so switching
- * the page theme needs no re-render). If Shiki fails for any reason the code is still shown, unhighlighted.
+ * Server-side syntax highlighting with Shiki (the site is dark only, so only the dark theme is used).
+ * If Shiki fails for any reason the code is still shown, unhighlighted.
  */
 export async function highlight(code: string, lang: string): Promise<string> {
   try {
     const { codeToHtml } = await import('shiki');
     return await codeToHtml(code, {
       lang,
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { dark: 'github-dark' },
       defaultColor: false,
     });
   } catch {

@@ -22,7 +22,7 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build --filter=\"./packages/*\" && changeset publish",
-        "build:libs": "turbo run build --filter=@keo/tokens --filter=@keo/utils --filter=@keo/ui",
+    "build:libs": "turbo run build --filter=@keo/tokens --filter=@keo/utils --filter=@keo/ui",
     "rename": "node scripts/rename.mjs",
     "prepare": "husky || true"
   },

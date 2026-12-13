@@ -13,8 +13,12 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label="مستندات" className="flex flex-col gap-6">
       {NAV.map((section) => (
         <div key={section.title}>
-          <h2 className="mb-2 px-3 text-xs font-semibold text-muted-foreground">{section.title}</h2>
-          <ul className="flex flex-col gap-0.5">
+          {/* Group title: a primary-colored marker and bolder type, so it reads as a heading and not as a link. */}
+          <h2 className="mb-2 flex items-center gap-2 px-3 text-sm font-extrabold text-foreground">
+            <span aria-hidden="true" className="h-4 w-1 rounded-full bg-primary" />
+            {section.title}
+          </h2>
+          <ul className="ms-4 flex flex-col gap-0.5 border-s border-border ps-2">
             {section.items.map((item) => {
               const href = `/docs/${item.slug}`;
               const current = pathname === href;

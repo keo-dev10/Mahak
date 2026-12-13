@@ -8,7 +8,7 @@
 
 [English](./README.md) · [مستندات](https://YOUR_DOMAIN) · [کامپوننت‌ها](https://YOUR_DOMAIN/docs/components/button)
 
-[![CI](https://github.com/Keo-dev10/Mahak/actions/workflows/ci.yml/badge.svg)](https://github.com/Keo-dev10/Mahak/actions/workflows/ci.yml)
+[![CI](https://github.com/keo-dev10/Mahak/actions/workflows/ci.yml/badge.svg)](https://github.com/keo-dev10/Mahak/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@keo/ui?label=%40mahak%2Fui)](https://www.npmjs.com/package/@keo/ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 

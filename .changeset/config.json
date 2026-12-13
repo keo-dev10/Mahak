@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@3.0.5/schema.json",
-  "changelog": ["@changesets/changelog-github", { "repo": "Keo-dev10/Mahak" }],
+  "changelog": ["@changesets/changelog-github", { "repo": "keo-dev10/Mahak" }],
   "commit": false,
   "fixed": [],
   "linked": [],

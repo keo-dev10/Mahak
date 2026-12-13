@@ -275,7 +275,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         <div
           // Keep focus in the input when the list (or its scrollbar) is pressed.
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-[var(--mahak-z-dropdown)] mt-1 max-h-60 overflow-y-auto rounded-md border border-border bg-surface-raised p-1 shadow-lg"
+          className="absolute inset-x-0 top-full z-[var(--mahak-z-dropdown)] mt-1 animate-popover-in motion-reduce:animate-none max-h-60 overflow-y-auto rounded-md border border-border bg-surface-raised p-1 shadow-lg"
         >
           {showList ? (
             <ul

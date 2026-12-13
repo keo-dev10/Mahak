@@ -156,7 +156,7 @@ function CalendarButton({
 }
 
 const POPOVER_CLASS =
-  'absolute start-0 top-full z-[var(--mahak-z-dropdown)] mt-1 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg';
+  'absolute start-0 top-full z-[var(--mahak-z-dropdown)] mt-1 max-w-[calc(100vw-2rem)] animate-popover-in rounded-lg shadow-lg motion-reduce:animate-none';
 
 /** Closes on outside pointer presses while `open`. */
 function useOutsideClose(open: boolean, ref: { current: HTMLElement | null }, close: () => void): void {
