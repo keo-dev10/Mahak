@@ -32,7 +32,7 @@ jobs:
 
       # Opens/updates a "version packages" PR; when that PR is merged, publishes to npm.
       # Requires the repository secret NPM_TOKEN (an npm "automation" token — free).
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           version: pnpm version-packages
           publish: pnpm release
