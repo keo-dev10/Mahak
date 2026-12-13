@@ -8,7 +8,7 @@
 
 [فارسی](./README.fa.md) · [Docs](https://YOUR_DOMAIN) · [Components](https://YOUR_DOMAIN/docs/components/button)
 
-[![CI](https://github.com/Keo/mahak/actions/workflows/ci.yml/badge.svg)](https://github.com/Keo/mahak/actions/workflows/ci.yml)
+[![CI](https://github.com/Keo-dev10/Mahak/actions/workflows/ci.yml/badge.svg)](https://github.com/Keo-dev10/Mahak/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@keo/ui?label=%40mahak%2Fui)](https://www.npmjs.com/package/@keo/ui)
 [![minzipped size](https://img.shields.io/bundlephobia/minzip/@keo/ui?label=min%2Bgzip)](https://bundlephobia.com/package/@keo/ui)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](./tsconfig.base.json)

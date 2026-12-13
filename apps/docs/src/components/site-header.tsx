@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Logo } from './logo';
 import { ThemeToggle } from './theme';
 
-export const REPO_URL = 'https://github.com/Keo/mahak';
+export const REPO_URL = 'https://github.com/Keo-dev10/Mahak';
 
 /** Header of the marketing pages. The docs have their own (with search and the page list). */
 export function SiteHeader() {
