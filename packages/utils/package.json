@@ -1,8 +1,17 @@
 {
   "name": "@keo/utils",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Persian utilities for Mahak: Jalali (Shamsi) dates, Persian/Arabic digit handling, Rial/Toman formatting, and Persian text normalization for search. Zero dependencies.",
-  "keywords": ["persian", "farsi", "jalali", "shamsi", "solar-hijri", "digits", "normalize", "rtl"],
+  "keywords": [
+    "persian",
+    "farsi",
+    "jalali",
+    "shamsi",
+    "solar-hijri",
+    "digits",
+    "normalize",
+    "rtl"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -33,7 +42,9 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

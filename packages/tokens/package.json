@@ -1,11 +1,21 @@
 {
   "name": "@keo/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens for Mahak: colors, typography, spacing, radius, shadows — with light/dark themes and a Tailwind CSS v4 theme.",
-  "keywords": ["design-tokens", "persian", "farsi", "rtl", "tailwindcss", "theme", "dark-mode"],
+  "keywords": [
+    "design-tokens",
+    "persian",
+    "farsi",
+    "rtl",
+    "tailwindcss",
+    "theme",
+    "dark-mode"
+  ],
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/keo-dev10/Mahak.git",
@@ -35,7 +45,9 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
