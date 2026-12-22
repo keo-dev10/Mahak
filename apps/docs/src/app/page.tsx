@@ -41,7 +41,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         {/* Hero: plain server HTML. The headline is revealed with a CSS mask; the rest fades up (see globals.css). */}
-        <section className="border-b border-border bg-[linear-gradient(180deg,#3d0c4a_0%,#200728_55%,#000_100%)]">
+        <section className="border-b border-border bg-black">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-24">
             <div className="flex flex-col items-start gap-6">
               <Badge tone="brand" dot>
