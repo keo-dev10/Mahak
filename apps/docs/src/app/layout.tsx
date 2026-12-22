@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 // The site is dark only: the browser UI (address bar, scrollbars, form controls) follows it too.
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#07040d',
   colorScheme: 'dark',
 };
 
