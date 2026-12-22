@@ -1,11 +1,22 @@
 {
   "name": "@keo/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Persian-first, RTL-first React components: accessible, themeable, and tree-shakeable.",
-  "keywords": ["react", "ui", "components", "persian", "farsi", "rtl", "tailwindcss", "accessibility"],
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "persian",
+    "farsi",
+    "rtl",
+    "tailwindcss",
+    "accessibility"
+  ],
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/keo-dev10/Mahak.git",
@@ -34,7 +45,9 @@
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && pnpm build:css",
     "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify",
