@@ -41,7 +41,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         {/* Hero: plain server HTML. The headline is revealed with a CSS mask; the rest fades up (see globals.css). */}
-        <section className="border-b border-border bg-gradient-to-b from-accent/40 to-background">
+        <section className="border-b border-border bg-[linear-gradient(180deg,#3d0c4a_0%,#200728_55%,#000_100%)]">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-24">
             <div className="flex flex-col items-start gap-6">
               <Badge tone="brand" dot>
@@ -107,7 +107,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="features-title" className="border-y border-border bg-surface">
+        <section aria-labelledby="features-title" className="border-y border-border bg-black">
           <div className="mx-auto max-w-6xl px-4 py-16">
             <h2 id="features-title" className="text-3xl font-bold">
               آنچه ماهک را متفاوت می‌کند
@@ -170,7 +170,7 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section className="border-t border-border bg-accent/30">
+        <section className="border-t border-border bg-black">
           <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-16 text-center">
             <h2 className="text-3xl font-bold">آماده‌اید؟</h2>
             <p className="max-w-xl text-muted-foreground">نصب در یک دقیقه، با Next.js، Vite یا هر پروژه‌ی React ۱۸ و ۱۹.</p>

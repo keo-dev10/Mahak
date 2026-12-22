@@ -8,7 +8,7 @@ export const REPO_URL = 'https://github.com/keo-dev10/Mahak';
 /** Header of the marketing pages. The docs have their own (with search and the page list). */
 export function SiteHeader() {
   return (
-    <header className="border-b border-border">
+    <header className="border-b border-border bg-black">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold">
           <Logo className="size-6" />
