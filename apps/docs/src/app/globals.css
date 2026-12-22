@@ -12,14 +12,12 @@
 html {
   color-scheme: dark;
   scroll-padding-top: 5rem;
-  background: var(--mahak-background);
   color: var(--mahak-foreground);
   font-family: var(--font-sans);
 }
 
 body {
   min-height: 100dvh;
-  background: var(--mahak-background);
 }
 
 /* The site is dark only; Shiki is rendered with its dark theme. */
@@ -124,4 +122,41 @@ body {
   .nav-reveal li {
     animation: none;
   }
+}
+
+/*
+ * Dark violet-to-black theme. The library's dark tokens are turquoise on a neutral ink; this site overrides them
+ * (a more specific selector than the tokens' own `[data-theme='dark']`), so components, utilities and the page all follow.
+ * Contrast was checked against WCAG AA: text >= 4.5:1, input borders and focus ring >= 3:1.
+ */
+:root[data-theme='dark'] {
+  --mahak-background: #07040d;
+  --mahak-foreground: #f3eeff;
+  --mahak-surface: rgb(16 8 30 / 0.6);
+  --mahak-surface-raised: #170d28;
+  --mahak-muted: #1d1233;
+  --mahak-muted-foreground: #aa9fc4;
+  --mahak-border: #2d1f4a;
+  --mahak-border-strong: #7d68ab;
+  --mahak-ring: #b79cff;
+  --mahak-overlay: rgb(5 2 12 / 0.72);
+
+  --mahak-primary: #a78bfa;
+  --mahak-primary-hover: #c4b5fd;
+  --mahak-primary-foreground: #0b0618;
+  --mahak-accent: #2a1650;
+  --mahak-accent-foreground: #ddd1ff;
+}
+
+/* The page itself: violet glows fading into black, fixed so the gradient stays put while scrolling. */
+html {
+  background-color: #000;
+  background-image:
+    radial-gradient(60rem 32rem at 85% -6%, rgb(124 58 237 / 0.3), transparent 65%),
+    radial-gradient(48rem 34rem at 0% 32%, rgb(76 29 149 / 0.26), transparent 70%),
+    linear-gradient(180deg, #1a0a33 0%, #0a0514 42%, #000 100%);
+  background-attachment: fixed;
+}
+body {
+  background: transparent;
 }
