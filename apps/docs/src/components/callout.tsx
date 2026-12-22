@@ -9,7 +9,7 @@ const TONES = {
 export function Callout({ tone = 'note', title, children }: { tone?: keyof typeof TONES; title?: string; children: ReactNode }) {
   const config = TONES[tone];
   return (
-    <aside className={`my-5 rounded-lg border-s-4 p-4 text-sm leading-7 ${config.box}`} aria-label={title ?? config.label}>
+    <aside className={`my-5 rounded-[8px] border-s-4 p-4 text-sm leading-7 ${config.box}`} aria-label={title ?? config.label}>
       <p className="mb-1 font-semibold">{title ?? config.label}</p>
       <div className="[&>p]:m-0">{children}</div>
     </aside>

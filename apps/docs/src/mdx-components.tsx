@@ -37,7 +37,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     a: Anchor,
     strong: (props) => <strong className="font-semibold" {...props} />,
     table: (props) => (
-      <div className="my-5 overflow-x-auto rounded-lg border border-border" role="region" aria-label="جدول" tabIndex={0}>
+      <div className="my-5 overflow-x-auto rounded-[8px] border border-border" role="region" aria-label="جدول" tabIndex={0}>
         <table className="w-full border-collapse text-start text-sm" {...props} />
       </div>
     ),

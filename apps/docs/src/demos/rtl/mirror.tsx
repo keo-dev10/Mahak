@@ -5,7 +5,7 @@ import { Badge, Button, Input, MahakProvider, Tabs, TabsContent, TabsList, TabsT
 /** The same components under both directions: only `dir` changes, no component code does. */
 function Sample({ title }: { title: string }) {
   return (
-    <div className="flex w-full flex-col gap-3 rounded-lg border border-border p-4">
+    <div className="flex w-full flex-col gap-3 rounded-[8px] border border-border p-4">
       <p className="text-sm font-semibold">{title}</p>
       <Input aria-label={title} defaultValue="Hello / سلام" startElement={<span aria-hidden="true">@</span>} />
       <Tabs defaultValue="a">

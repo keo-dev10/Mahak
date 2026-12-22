@@ -21,13 +21,13 @@ export async function Demo({ name, block = false }: DemoProps) {
       <div
         className={
           block
-            ? 'rounded-t-lg border border-border bg-background p-4 sm:p-6'
-            : 'flex flex-wrap items-start gap-3 [&>*]:max-w-full rounded-t-lg border border-border bg-background p-4 sm:p-6'
+            ? 'rounded-t-[8px] border border-border bg-background p-4 sm:p-6'
+            : 'flex flex-wrap items-start gap-3 [&>*]:max-w-full rounded-t-[8px] border border-border bg-background p-4 sm:p-6'
         }
       >
         <Component />
       </div>
-      <details className="group rounded-b-lg border border-t-0 border-border">
+      <details className="group rounded-b-[8px] border border-t-0 border-border">
         <summary className="cursor-pointer select-none px-4 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary">
           نمایش کد
         </summary>

@@ -31,7 +31,7 @@ export function Playground({ controls, render, code }: PlaygroundProps) {
   const source = code(values);
 
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-border">
+    <div className="my-6 overflow-hidden rounded-[8px] border border-border">
       <div className="flex min-h-32 items-center justify-center bg-background p-6">{render(values)}</div>
       <fieldset className="grid gap-4 border-t border-border bg-surface-raised p-4 sm:grid-cols-2">
         {/* A <legend> is drawn on top of the fieldset border by browsers, so it stays for screen readers

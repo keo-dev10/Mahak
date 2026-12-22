@@ -6,7 +6,7 @@ export interface KeyboardRow {
 /** Keyboard interaction table for the «دسترس‌پذیری» section. `rows` is a plain array, written as a JSX expression in MDX. */
 export function KeyboardTable({ rows }: { rows: KeyboardRow[] }) {
   return (
-    <div className="my-5 overflow-x-auto rounded-lg border border-border">
+    <div className="my-5 overflow-x-auto rounded-[8px] border border-border">
       <table className="w-full border-collapse text-start text-sm">
         <caption className="sr-only">میان‌برهای صفحه‌کلید</caption>
         <thead className="bg-muted">

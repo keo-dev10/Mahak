@@ -67,7 +67,7 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
 /** A card that lifts slightly on hover. Pure transform, so it costs no layout. */
 export function HoverLift({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <m.div className={className} whileHover={{ y: -3 }} transition={{ duration: 0.18, ease: EASE }}>
+    <m.div className={className} whileHover={{ scale: 1.03 }} transition={{ duration: 0.25, ease: EASE }}>
       {children}
     </m.div>
   );

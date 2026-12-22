@@ -12,7 +12,7 @@ interface CodeBlockProps {
 export async function CodeBlock({ code, lang = 'tsx', title }: CodeBlockProps) {
   const html = await highlight(code.replace(/\n$/, ''), lang);
   return (
-    <figure className="my-5 overflow-hidden rounded-lg border border-border bg-surface-raised">
+    <figure className="my-5 overflow-hidden rounded-[8px] border border-border bg-surface-raised">
       <figcaption className="flex items-center justify-between border-b border-border ps-4 pe-1 py-1 text-xs text-muted-foreground">
         <span dir="ltr">{title ?? lang}</span>
         <CopyButton text={code} />

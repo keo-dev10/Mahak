@@ -95,7 +95,7 @@ export default function HomePage() {
               <Demo name="form/order" block />
             </Reveal>
             <Reveal delay={0.1}>
-              <aside aria-label="چه چیزهایی را امتحان کنید" className="rounded-lg border border-border bg-surface-raised p-5">
+              <aside aria-label="چه چیزهایی را امتحان کنید" className="rounded-[8px] border border-border bg-surface-raised p-5">
                 <h3 className="mb-3 font-semibold">چه چیزهایی را امتحان کنید</h3>
                 <ul className="flex list-disc flex-col gap-3 ps-5 text-sm leading-7 text-muted-foreground marker:text-primary">
                   {DEMO_POINTS.map((point) => (
@@ -115,7 +115,7 @@ export default function HomePage() {
             <Stagger className="mt-8 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map((feature) => (
                 <StaggerItem key={feature.title}>
-                  <HoverLift className="h-full rounded-lg border border-border bg-background p-5">
+                  <HoverLift className="h-full rounded-[8px] border border-border bg-background p-5">
                     <h3 className="mb-2 text-lg font-semibold">{feature.title}</h3>
                     <p className="text-sm leading-7 text-muted-foreground">{feature.text}</p>
                   </HoverLift>
@@ -136,7 +136,7 @@ export default function HomePage() {
             </p>
           </Reveal>
           <Reveal delay={0.05}>
-            <div className="mt-8 overflow-x-auto rounded-lg border border-border" role="region" aria-label="جدول مقایسه" tabIndex={0}>
+            <div className="mt-8 overflow-x-auto rounded-[8px] border border-border" role="region" aria-label="جدول مقایسه" tabIndex={0}>
               <table className="w-full min-w-[40rem] border-collapse text-start text-sm">
                 <caption className="sr-only">مقایسه‌ی ماهک با یک کتابخانه‌ی عمومی در حالت پیش‌فرض</caption>
                 <thead className="bg-muted">
@@ -159,7 +159,7 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal delay={0.05}>
-            <div className="mt-8 rounded-lg border border-border bg-surface-raised p-5">
+            <div className="mt-8 rounded-[8px] border border-border bg-surface-raised p-5">
               <h3 className="mb-3 font-semibold">جایی که ماهک انتخاب مناسبی نیست</h3>
               <ul className="flex list-disc flex-col gap-2 ps-5 text-sm leading-7 text-muted-foreground marker:text-warning">
                 {LIMITS.map((limit) => (

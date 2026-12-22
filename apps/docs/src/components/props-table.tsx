@@ -41,7 +41,7 @@ export function PropsTable({ name }: { name: string }) {
         <section key={group.title ?? index} aria-label={group.title ?? 'ویژگی‌ها'}>
           {group.title !== undefined && <h3 className="mb-2 text-base font-semibold">{group.title}</h3>}
           <div
-            className="overflow-x-auto rounded-lg border border-border"
+            className="overflow-x-auto rounded-[8px] border border-border"
             role="region"
             aria-label={`جدول ویژگی‌ها${group.title === undefined ? '' : ` — ${group.title}`}`}
             tabIndex={0}
