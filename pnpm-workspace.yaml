@@ -4,7 +4,7 @@ packages:
 
 # Shared dev-tool versions. Packages reference them with `catalog:`.
 catalog:
-  '@vitest/coverage-v8': ^3.0.0
+  '@vitest/coverage-v8': ^5.1.2
   tsup: ^8.3.0
   typescript: ^5.9.0
-  vitest: ^3.0.0
+  vitest: ^5.1.2
